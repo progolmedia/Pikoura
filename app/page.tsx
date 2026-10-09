@@ -1,6 +1,8 @@
+import Hero from "./components/sections/hero";
 export default function HomePage() {
   return (
     <section className="border-b border-line">
+      <Hero imageSrc="/images/hero.jpg" />
       <div className="mx-auto max-w-[1099px] px-3.5 py-20 lg:px-7 lg:py-[108px]">
         <p className="text-[10px] font-bold uppercase tracking-[1.5px] text-primary">
           Independent consumer research
