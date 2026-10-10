@@ -14,6 +14,10 @@ export interface Article {
   updated?: string;
   /** Dark tag on the image corner, e.g. "Editor's pick" */
   badge?: string;
+  /** "Expert reviewed" line with a round initials badge */
+  review?: { initials: string; label: string; date: string };
+  /** Text of the main button, e.g. "Read the guide" */
+  ctaLabel?: string;
 }
 
 export interface Category {

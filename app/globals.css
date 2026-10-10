@@ -20,6 +20,13 @@
   /* Brand */
   --color-primary: #0c605f;
   --color-rating: #b66b26; /* star color */
+  
+  /* Health section (sage green) */
+  --color-sage: #e6ece8;
+  --color-sage-line: #b9c3bd;
+  --color-sage-line-strong: #9daaa4;
+  --color-sage-outline: #a9b9b1;
+  --color-sage-text: #46534d;
 
   /* Footer (dark) */
   --color-footer: #0c1110;

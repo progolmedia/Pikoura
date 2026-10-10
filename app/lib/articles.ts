@@ -1,4 +1,47 @@
 import type { Article } from "../lib/types";
+/** Health section: first item is the big card, the rest are numbered rows. */
+export const HEALTH_ARTICLES: Article[] = [
+  {
+    href: "/health/best-online-weight-loss-programs",
+    category: "Weight loss · Best of",
+    title: "7 best online weight loss programs for thoughtful, supported care",
+    excerpt:
+      "Our research team spent weeks comparing access, medical oversight, support and true monthly cost.",
+    image: "/images/articles/weight-loss.jpg",
+    imageAlt: "Stethoscope and paper family on a wooden table",
+    readTime: "14 min read",
+    review: {
+      initials: "TB",
+      label: "Expert reviewed",
+      date: "Last reviewed October 12, 2026",
+    },
+    ctaLabel: "Read the guide",
+  },
+  {
+    href: "/health/best-online-hair-loss-treatments",
+    category: "Best of",
+    title: "Best online hair loss treatments",
+    excerpt: "A practical guide to plans, pricing and support.",
+    image: "/images/articles/hair-loss.jpg",
+    readTime: "9 min read",
+  },
+  {
+    href: "/health/modern-health-vs-wellpath",
+    category: "Comparison",
+    title: "Modern Health vs WellPath",
+    excerpt: "Which program offers better long-term value?",
+    image: "/images/articles/comparison.jpg",
+    readTime: "11 min read",
+  },
+  {
+    href: "/health/best-online-ed-treatments",
+    category: "Expert guide",
+    title: "Best online ED treatments",
+    excerpt: "Private, responsible care compared.",
+    image: "/images/articles/ed-treatments.jpg",
+    readTime: "10 min read",
+  },
+];
 
 /** First item is the large featured article, the rest go in the side list. */
 export const EDITORS_PICKS: Article[] = [
