@@ -33,6 +33,12 @@
   --color-sage-outline: #a9b9b1;
   --color-sage-text: #46534d;
 
+  /* Dark "How we review" band */
+  --color-cream: #f3f2ec;
+  --color-dark-body: #aeb5b1;
+  --color-mint: #82aaa1;
+  --color-dark-line: #535956;
+
   /* Footer (dark) */
   --color-footer: #0c1110;
   --color-footer-line: #303633;

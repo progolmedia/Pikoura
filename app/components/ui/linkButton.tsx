@@ -4,14 +4,14 @@ import { ArrowRight } from "lucide-react";
 interface LinkButtonProps {
   href: string;
   children: React.ReactNode;
-  /** "underline" = text link with a line. "solid" = dark filled button. */
-  variant?: "underline" | "solid";
+  variant?: "underline" | "solid" | "light";
   className?: string;
 }
 
-const VARIANTS: Record<NonNullable<LinkButtonProps["variant"]>, string> = {
+const VARIANTS = {
   underline: "border-b border-ink pb-[5px] pt-[3px] text-ink",
   solid: "min-h-[46px] border border-ink bg-ink px-[19px] text-white",
+  light: "min-h-[46px] border border-cream bg-cream px-[19px] text-ink",
 };
 
 /** Small uppercase link with an arrow. */
