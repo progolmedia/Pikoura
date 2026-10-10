@@ -21,6 +21,11 @@
   --color-primary: #0c605f;
   --color-rating: #b66b26; /* star color */
   
+  /* Section accent colors (Gadgets / Beauty / Meal delivery) */
+  --color-accent-blue: #2854d7;
+  --color-accent-rose: #9a4f5d;
+  --color-accent-orange: #be6b37;
+
   /* Health section (sage green) */
   --color-sage: #e6ece8;
   --color-sage-line: #b9c3bd;

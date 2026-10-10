@@ -2,6 +2,8 @@ import Hero from "./components/sections/hero";
 import CategoryRail from "./components/sections/categoryRail";
 import EditorsPicks from "./components/sections/editorsPicks";
 import HealthSection from "./components/sections/healthSection";
+import MagazineSection from "./components/sections/magazineSection";
+import { MAGAZINE_SECTIONS } from "./lib/sections";
 
 export default function HomePage() {
   return (
@@ -10,6 +12,9 @@ export default function HomePage() {
       <CategoryRail />
       <EditorsPicks />
       <HealthSection />
+      {MAGAZINE_SECTIONS.map((section) => (
+        <MagazineSection key={section.id} section={section} />
+      ))}
     </>
   );
 }

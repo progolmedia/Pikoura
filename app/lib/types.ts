@@ -1,3 +1,4 @@
+import type { Accent } from "../lib/accents";
 export interface Article {
   href: string;
   /** Small label above the title, e.g. "Health · Weight loss" */
@@ -25,4 +26,29 @@ export interface Category {
   description: string;
   href: string;
   image?: string;
+}
+
+export interface Quote {
+  text: string;
+  author: string;
+}
+
+/** One of the Gadgets / Beauty / Meal delivery blocks. */
+export interface MagazineSectionData {
+  id: string;
+  eyebrow: string;
+  title: string;
+  /** Section number shown on desktop, e.g. "03" */
+  index: string;
+  href: string;
+  accent: Accent;
+  /** true = the small articles are on the left, the big one on the right */
+  mirrored?: boolean;
+  /** true = thin line along the top of the section */
+  bordered?: boolean;
+  /** The big article */
+  lead: Article;
+  /** The two small articles (numbered 01 and 02) */
+  items: Article[];
+  quote: Quote;
 }
