@@ -7,7 +7,7 @@ export const HEALTH_ARTICLES: Article[] = [
     title: "7 best online weight loss programs for thoughtful, supported care",
     excerpt:
       "Our research team spent weeks comparing access, medical oversight, support and true monthly cost.",
-    image: "/images/articles/weight-loss.jpg",
+    image: "/images/categories/health.png",
     imageAlt: "Stethoscope and paper family on a wooden table",
     readTime: "14 min read",
     review: {
@@ -22,7 +22,7 @@ export const HEALTH_ARTICLES: Article[] = [
     category: "Best of",
     title: "Best online hair loss treatments",
     excerpt: "A practical guide to plans, pricing and support.",
-    image: "/images/articles/hair-loss.jpg",
+    image: "/images/hero.jpg",
     readTime: "9 min read",
   },
   {
@@ -30,7 +30,7 @@ export const HEALTH_ARTICLES: Article[] = [
     category: "Comparison",
     title: "Modern Health vs WellPath",
     excerpt: "Which program offers better long-term value?",
-    image: "/images/articles/comparison.jpg",
+    image: "/images/categories/dental.png",
     readTime: "11 min read",
   },
   {
@@ -38,7 +38,7 @@ export const HEALTH_ARTICLES: Article[] = [
     category: "Expert guide",
     title: "Best online ED treatments",
     excerpt: "Private, responsible care compared.",
-    image: "/images/articles/ed-treatments.jpg",
+    image: "/images/categories/gadgets.png",
     readTime: "10 min read",
   },
 ];
@@ -51,7 +51,7 @@ export const EDITORS_PICKS: Article[] = [
     title: "The best online weight loss programs, tested and compared",
     excerpt:
       "We evaluated clinical access, ongoing support, pricing and transparency to find the services that deliver responsible, sustainable care.",
-    image: "/images/articles/weight-loss.jpg",
+    image: "/images/categories/health.png",
     imageAlt: "Woman in a calm, neutral wellness setting",
     readTime: "14 min read",
     rating: 4.8,
@@ -62,7 +62,7 @@ export const EDITORS_PICKS: Article[] = [
     href: "/gadgets/smart-home-devices-worth-adding",
     category: "Gadgets · Review",
     title: "The smart home devices that are actually worth adding",
-    image: "/images/articles/smart-home.jpg",
+    image: "/images/categories/gadgets.png",
     readTime: "8 min read",
     author: "By The Brief team",
   },
@@ -70,7 +70,7 @@ export const EDITORS_PICKS: Article[] = [
     href: "/beauty/beauty-devices-for-your-routine",
     category: "Beauty · Review",
     title: "Seven beauty devices that earned a place in our routine",
-    image: "/images/articles/beauty-devices.jpg",
+    image: "/images/categories/beauty.png",
     readTime: "10 min read",
     author: "By The Brief team",
   },
@@ -78,7 +78,7 @@ export const EDITORS_PICKS: Article[] = [
     href: "/meal-delivery/services-for-every-week",
     category: "Nutrition · Review",
     title: "Meal delivery services for every kind of week",
-    image: "/images/articles/meal-delivery.jpg",
+    image: "/images/categories/meal-delivery.jpg",
     readTime: "12 min read",
     author: "By The Brief team",
   },
