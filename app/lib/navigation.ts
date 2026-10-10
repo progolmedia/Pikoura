@@ -3,13 +3,34 @@ export interface NavItem {
   href: string;
 }
 
+export interface NavLink {
+  label: string;
+  href?: string;
+  children?: NavItem[];
+}
+
 export interface FooterColumn {
   title: string;
   links: NavItem[];
 }
 
-/** Main category links: used by the Header and the footer's "Explore" column. */
-export const NAV_LINKS: NavItem[] = [
+/** Main category links: used by the Header. */
+export const NAV_LINKS: NavLink[] = [
+  { label: "Health", href: "/health" },
+  { label: "Gadgets", href: "/gadgets" },
+  { label: "Beauty", href: "/beauty" },
+  { label: "Meal Delivery", href: "/meal-delivery" },
+  {
+    label: "Other",
+    children: [
+      { label: "Home & Kitchen", href: "/home-kitchen" },
+      { label: "Dental", href: "/dental" },
+    ],
+  },
+];
+
+/** Flat list for the footer's "Explore" column. */
+export const EXPLORE_LINKS: NavItem[] = [
   { label: "Health", href: "/health" },
   { label: "Gadgets", href: "/gadgets" },
   { label: "Beauty", href: "/beauty" },
@@ -19,7 +40,7 @@ export const NAV_LINKS: NavItem[] = [
 ];
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
-  { title: "Explore", links: NAV_LINKS },
+  { title: "Explore", links: EXPLORE_LINKS },
   {
     title: "Editorial",
     links: [
