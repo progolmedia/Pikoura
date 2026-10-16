@@ -4,19 +4,20 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import Logo from "../ui/logo";
+import SearchOverlay from "../search/searchOverlay";
 import { NAV_LINKS } from "../../lib/navigation";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [otherOpen, setOtherOpen] = useState(false);
   const [mobileOtherOpen, setMobileOtherOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/80 backdrop-blur-[14px]">
       <div className="mx-auto flex h-[62px] max-w-[1440px] items-center justify-between px-3.5 lg:px-7">
         <Logo />
 
-        {/* Desktop navigation */}
         <nav
           aria-label="Primary navigation"
           className="hidden flex-1 items-center justify-center gap-[17px] lg:flex"
@@ -47,10 +48,7 @@ export default function Header() {
                     otherOpen ? "block" : "hidden"
                   }`}
                 >
-                  <div
-                    role="menu"
-                    className="rounded-md border border-line bg-paper py-1 shadow-lg"
-                  >
+                  <div role="menu" className="rounded-md border border-line bg-paper py-1 shadow-lg">
                     {link.children.map((child) => (
                       <Link
                         key={child.href}
@@ -80,6 +78,7 @@ export default function Header() {
           <button
             type="button"
             aria-label="Open search"
+            onClick={() => setSearchOpen(true)}
             className="grid size-10 place-items-center rounded-full transition-colors hover:bg-ink/5"
           >
             <Search className="size-5" strokeWidth={1.5} />
@@ -102,7 +101,6 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile menu */}
       {open && (
         <nav
           id="mobile-menu"
@@ -159,6 +157,8 @@ export default function Header() {
           </ul>
         </nav>
       )}
+
+      {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
     </header>
   );
 }
