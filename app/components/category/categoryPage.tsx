@@ -1,20 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
 import type { CategoryPageData } from "../../lib/category-pages";
-
-const STEPS = [
-  { n: "01", title: "Research", body: "We identify the questions, evidence and details that matter." },
-  { n: "02", title: "Compare", body: "We assess the market using consistent, transparent criteria." },
-  { n: "03", title: "Evaluate", body: "Editors weigh performance, experience, value and limitations." },
-  { n: "04", title: "Recommend", body: "We explain who each option is—and is not—right for." },
-];
-
-const POLICIES = [
-  { label: "Editorial Policy", href: "/editorial-policy" },
-  { label: "Affiliate Disclosure", href: "/affiliate-disclosure" },
-  { label: "Medical Review", href: "/medical-review" },
-  { label: "Corrections Policy", href: "/corrections" },
-];
+import HowWeReview from "../sections/howWeReview";
 
 export function CategoryTemplate({ data }: { data: CategoryPageData }) {
   return (
@@ -126,45 +113,7 @@ export function CategoryTemplate({ data }: { data: CategoryPageData }) {
           </div>
         </div>
       </section>
-
-      <section className="bg-ink text-cream">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-2">
-          <div>
-            <p className="text-xs font-medium tracking-widest text-mint uppercase">
-              The standard behind every story
-            </p>
-            <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
-              Good advice starts with <span className="text-mint italic">a better process.</span>
-            </h2>
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-dark-body">
-              Our recommendations are shaped by research, expert context, careful comparison and clear
-              editorial judgment. Commercial relationships never determine our verdicts.
-            </p>
-            <Link href="/how-we-review" className="mt-8 inline-flex items-center gap-3 bg-cream px-4 py-3 text-xs font-semibold tracking-wide text-ink uppercase">
-              How we review <ArrowRight className="size-4" />
-            </Link>
-          </div>
-          <ol className="divide-y divide-dark-line">
-            {STEPS.map((step) => (
-              <li key={step.n} className="grid grid-cols-[3rem_1fr] gap-4 py-5">
-                <span className="text-sm text-mint">{step.n}</span>
-                <div>
-                  <h3 className="font-serif text-2xl">{step.title}</h3>
-                  <p className="mt-1 text-sm text-dark-body">{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="mx-auto grid max-w-6xl border-t border-dark-line sm:grid-cols-2 lg:grid-cols-4">
-          {POLICIES.map((policy) => (
-            <Link key={policy.href} href={policy.href} className="flex items-center justify-between border-b border-dark-line px-4 py-4 text-sm text-dark-body hover:text-cream sm:border-r lg:border-b-0">
-              {policy.label}
-              <ArrowRight className="size-4" />
-            </Link>
-          ))}
-        </div>
-      </section>
+      <HowWeReview />
     </>
   );
 }
