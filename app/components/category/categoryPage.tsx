@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
-import type { CategoryPageData } from "@/lib/categories";
+import type { CategoryPageData } from "../../lib/category-pages";
 
 const STEPS = [
   { n: "01", title: "Research", body: "We identify the questions, evidence and details that matter." },
