@@ -5,6 +5,15 @@
   --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
 }
 
+/* Scrolling "Trending" ticker: slide left by half its width (the list is doubled) */
+@theme {
+  --animate-marquee: marquee 60s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
 @theme {
   /* Page + surfaces */
   --color-paper: #f5f3ee; /* ESTIMATE: verify the page background fill in Figma */

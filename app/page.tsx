@@ -1,3 +1,4 @@
+import TrendingBar from "./components/sections/trendingBar";
 import Hero from "./components/sections/hero";
 import CategoryRail from "./components/sections/categoryRail";
 import EditorsPicks from "./components/sections/editorsPicks";
@@ -10,6 +11,7 @@ import { MAGAZINE_SECTIONS } from "./lib/sections";
 export default function HomePage() {
   return (
     <>
+      <TrendingBar />
       <Hero imageSrc="/images/hero.jpg" />
       <CategoryRail />
       <EditorsPicks />
