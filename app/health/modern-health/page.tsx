@@ -1,6 +1,6 @@
-import { RoundupPage } from "../../components/roundup/roundupPage";
-import { WEIGHT_LOSS_BEST_OF } from "../../lib/roundups";
+import { ReviewPage } from "../../components/review/reviewPage";
+import { MODERN_HEALTH } from "../../lib/reviews";
 
 export default function Page() {
-  return <RoundupPage data={WEIGHT_LOSS_BEST_OF} />;
+  return <ReviewPage data={MODERN_HEALTH} />;
 }
