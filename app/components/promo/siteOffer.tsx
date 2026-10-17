@@ -66,7 +66,7 @@ export function SiteOffer() {
 
         <a
           href={SITE_OFFER.href}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-rating px-4 py-3 text-sm font-semibold text-cream"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-cream"
         >
           {SITE_OFFER.cta} <ArrowRight className="size-4" />
         </a>
