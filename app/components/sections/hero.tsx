@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Check, Search } from "lucide-react";
 import LinkButton from "../ui/linkButton";
@@ -8,20 +11,47 @@ const TRUST_POINTS: string[] = [
   "Always transparent",
 ];
 
+export interface HeroSlide {
+  src: string;
+  alt: string;
+}
+
 interface HeroProps {
-  /** Path inside /public, e.g. "/images/hero.jpg" */
+  slides?: HeroSlide[];
   imageSrc?: string;
   imageAlt?: string;
 }
 
+const FALLBACK: HeroSlide[] = [];
+
 export default function Hero({
+  slides,
   imageSrc,
   imageAlt = "A woman reading in a sunlit, modern home",
 }: HeroProps) {
+  const images: HeroSlide[] =
+    slides && slides.length > 0
+      ? slides
+      : imageSrc
+        ? [{ src: imageSrc, alt: imageAlt }]
+        : FALLBACK;
+
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (images.length < 2) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % images.length);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [images.length]);
+
   return (
-    // Mobile: one column (text, then image). Desktop (lg): two columns.
     <section className="grid border-b border-line lg:min-h-[689px] lg:grid-cols-[52fr_48fr]">
-      {/* Left: text */}
       <div className="flex flex-col justify-center px-3.5 pb-14 pt-16 lg:pb-[70px] lg:pl-7 lg:pr-10 lg:pt-[108px]">
         <div className="w-full max-w-[504px]">
           <div className="flex items-center gap-[18px] pb-8">
@@ -31,7 +61,6 @@ export default function Hero({
             <span className="h-px w-[58px] bg-primary" aria-hidden />
           </div>
 
-          {/* TODO: confirm the mobile heading size in Figma (44px is a stand-in) */}
           <h1 className="pb-7 font-serif text-[44px] font-medium leading-[44px] tracking-[-0.055em] text-ink lg:text-[65.94px] lg:leading-[60px]">
             <span className="block">Smarter choices.</span>
             <em className="block font-normal text-primary">Better decisions.</em>
@@ -70,31 +99,42 @@ export default function Hero({
         </div>
       </div>
 
-      {/* Right: image panel */}
-      <div className="relative min-h-[460px] overflow-hidden bg-panel lg:min-h-[590px]">
-        {imageSrc && (
+      <div
+        className="relative min-h-[460px] cursor-pointer overflow-hidden bg-panel lg:min-h-[590px]"
+        onClick={() => {
+          if (images.length < 2) return;
+          setIndex((current) => (current + 1) % images.length);
+        }}
+        role={images.length > 1 ? "button" : undefined}
+        aria-label={images.length > 1 ? "Next image" : undefined}
+      >
+        {images.map((slide, i) => (
           <Image
-            src={imageSrc}
-            alt={imageAlt}
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
             fill
-            priority
+            priority={i === 0}
             sizes="(min-width: 1024px) 48vw, 100vw"
-            className="object-cover"
+            className={`object-cover transition-opacity duration-700 ${
+              i === index ? "opacity-100" : "opacity-0"
+            }`}
           />
-        )}
+        ))}
 
-        {/* Soft shade on the left edge of the photo */}
         <div
           className="pointer-events-none absolute inset-0 bg-linear-to-r from-[rgba(20,24,22,0.08)] to-transparent to-50%"
           aria-hidden
         />
 
-        <p className="absolute right-3.5 top-[38px] text-[9px] uppercase leading-[13.5px] tracking-[1.17px] text-white lg:right-7">
+        <p className="pointer-events-none absolute right-3.5 top-[38px] text-[9px] uppercase leading-[13.5px] tracking-[1.17px] text-white lg:right-7">
           Evidence-led. Reader-first. Since 2026.
         </p>
 
-        {/* "Our promise" card */}
-        <div className="absolute bottom-0 left-0 w-[327px] max-w-full bg-surface px-[30px] py-7">
+        <div
+          className="absolute bottom-0 left-0 w-[327px] max-w-full bg-surface px-[30px] py-7"
+          onClick={(event) => event.stopPropagation()}
+        >
           <p className="h-6 pt-[6.5px] text-[10px] font-bold uppercase leading-[15px] tracking-[1.5px] text-ink">
             Our promise
           </p>
