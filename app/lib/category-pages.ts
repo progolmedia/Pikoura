@@ -54,3 +54,113 @@ export const HEALTH: CategoryPageData = {
     { kicker: "Best of", title: "The complete guide to men’s hormone care", href: "/health/mens-hormone-care" },
   ],
 };
+
+export const GADGETS: CategoryPageData = {
+  slug: "gadgets",
+  label: "Gadgets",
+  italic: "quietly useful.",
+  lede: "Devices tested for daily use, not just a spec sheet.",
+  summary: [
+    "We look at the gadgets people actually live with: audio, home security, wearables and the small tools that should disappear into a routine.",
+    "Each guide compares setup, longevity, privacy and the real cost of owning it, then says who a product is for and who should skip it.",
+    "Start with a topic below, or read the current recommendations.",
+  ],
+  subjects: [],
+  feature: {
+    kicker: "Audio",
+    title: "The earbuds we would actually replace",
+    dek: "Fit, call quality, battery and the cost of living with them for a year.",
+    score: "4.6",
+    image: "/images/categories/gadgets.png",
+    href: "/gadgets",
+  },
+  picks: [],
+};
+
+export const BEAUTY: CategoryPageData = {
+  slug: "beauty",
+  label: "Beauty",
+  italic: "without the noise.",
+  lede: "Skincare and routines judged on ingredients, irritation and whether they earn a second bottle.",
+  summary: [
+    "Beauty coverage here is narrow on purpose. We review formulas people repurchase, not launch calendars.",
+    "Guides cover serums, sunscreen, haircare and the routines that stay small.",
+    "Pick a topic, then read how the current shortlist was scored.",
+  ],
+  subjects: [],
+  feature: {
+    kicker: "Skincare",
+    title: "Serums that survive a full bottle",
+    dek: "Texture, irritation, price per use and what the label actually promises.",
+    score: "4.5",
+    image: "/images/categories/beauty.png",
+    href: "/beauty",
+  },
+  picks: [],
+};
+
+export const MEAL_DELIVERY: CategoryPageData = {
+  slug: "meal-delivery",
+  label: "Meal Delivery",
+  italic: "for real weeks.",
+  lede: "Prepared meals and kits compared on taste, labels, waste and what a week actually costs.",
+  summary: [
+    "Meal delivery only helps if it survives a busy week. We order, eat and track what gets finished.",
+    "Guides cover prepared meals, kits and higher-protein plans, with portion size and cancellation terms called out plainly.",
+    "Use the topics to narrow the kind of service, then read the current picks.",
+  ],
+  subjects: [],
+  feature: {
+    kicker: "Prepared meals",
+    title: "The services worth a second box",
+    dek: "Taste, sodium, packaging and the real weekly total.",
+    score: "4.4",
+    image: "/images/categories/meal-delivery.jpg",
+    href: "/meal-delivery",
+  },
+  picks: [],
+};
+
+export const HOME_KITCHEN: CategoryPageData = {
+  slug: "home-kitchen",
+  label: "Home & Kitchen",
+  italic: "built to stay.",
+  lede: "Cookware, appliances and the few home tools that should still be here in five years.",
+  summary: [
+    "We test pieces you reach for on a weeknight: pans, kettles, storage and the appliances that replace a worse habit.",
+    "Guides weigh heat, cleanup, repair and price against cheaper options that often do the same job.",
+    "Choose a topic, then read what is worth buying again.",
+  ],
+  subjects: [],
+  feature: {
+    kicker: "Cookware",
+    title: "The pan we reach for on a weeknight",
+    dek: "Heat, weight, cleanup and whether it replaces a cheaper one.",
+    score: "4.7",
+    image: "/images/categories/home-kitchen.jpg",
+    href: "/home-kitchen",
+  },
+  picks: [],
+};
+
+export const DENTAL: CategoryPageData = {
+  slug: "dental",
+  label: "Dental",
+  italic: "kept simple.",
+  lede: "Brushes, whitening and daily oral care compared on evidence, gentleness and a year of cost.",
+  summary: [
+    "Dental products are easy to overbuy. We focus on brushes, paste, whitening and the accessories that belong in a normal routine.",
+    "Guides separate cosmetic claims from daily care, and note when a product is a comfort choice rather than a clinical one.",
+    "Start with a topic, then read the current shortlist.",
+  ],
+  subjects: [],
+  feature: {
+    kicker: "Brushes",
+    title: "Electric toothbrushes worth the refill cost",
+    dek: "Cleaning feel, head price, noise and a year of ownership.",
+    score: "4.6",
+    image: "/images/categories/dental.png",
+    href: "/dental",
+  },
+  picks: [],
+};

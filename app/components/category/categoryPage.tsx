@@ -3,7 +3,7 @@ import { ArrowRight, Star } from "lucide-react";
 import type { CategoryPageData } from "../../lib/category-pages";
 import HowWeReview from "../sections/howWeReview";
 
-export function CategoryTemplate({ data }: { data: CategoryPageData }) {
+export function CategoryPage({ data }: { data: CategoryPageData }) {
   return (
     <>
       <section className="bg-ink text-cream">
