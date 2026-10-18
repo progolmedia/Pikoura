@@ -26,6 +26,11 @@ const POPULAR: { kind: Kind; label: string; title: string; href: string }[] = [
   { kind: "review", label: "Review", title: "Best Air Purifiers for Cleaner Indoor Air", href: "/home-kitchen/air-purifiers" },
 ];
 
+const MOBILE_LINKS = [
+  { label: "Comparisons", href: "/comparisons" },
+  { label: "How We Review", href: "/how-we-review" },
+];
+
 export default function SearchOverlay({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FilterId>("all");
@@ -82,7 +87,36 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
         </button>
       </div>
 
-      <div className="mx-auto max-w-3xl px-4 py-12 md:py-16">
+      {/* Phone: coverage list */}
+      <div className="mx-auto max-w-3xl px-6 py-10 lg:hidden">
+        <p className="text-[11px] font-semibold tracking-[0.16em] text-subtle uppercase">
+          Explore our coverage
+        </p>
+        <ul className="mt-4 border-t border-line">
+          {EXPLORE_LINKS.map((item, index) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                onClick={onClose}
+                className="flex items-baseline justify-between border-b border-line py-4"
+              >
+                <span className="font-serif text-3xl">{item.label}</span>
+                <span className="text-xs text-subtle">0{index + 1}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex gap-6 text-sm underline">
+          {MOBILE_LINKS.map((item) => (
+            <Link key={item.href} href={item.href} onClick={onClose}>
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop: search */}
+      <div className="mx-auto hidden max-w-3xl px-4 py-16 lg:block">
         <p className="text-[11px] font-semibold tracking-[0.16em] text-ink uppercase">
           Search the brief
         </p>
@@ -94,7 +128,7 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search brands, products, reviews..."
-            className="w-full bg-transparent font-serif text-3xl text-ink outline-none placeholder:text-subtle md:text-5xl"
+            className="w-full bg-transparent font-serif text-5xl text-ink outline-none placeholder:text-subtle"
           />
         </label>
 

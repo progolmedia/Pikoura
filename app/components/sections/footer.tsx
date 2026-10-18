@@ -13,9 +13,6 @@ export default function Footer() {
             <p className="max-w-[300px] pb-[25px] pt-[22px] font-serif text-2xl leading-[30px] text-footer-tagline lg:pb-[55px]">
               Independent research for the decisions that shape everyday life.
             </p>
-            {/* <p className="text-[9px] uppercase tracking-[0.9px] text-footer-note">
-              Made with rigor in New York.
-            </p> */}
           </div>
 
           {/* Mobile: 2 columns (Company wraps to row 2). Desktop: 3 columns. */}
