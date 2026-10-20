@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Newsreader } from "next/font/google";
-import Header from "./components/sections/header";
-import { SiteOffer } from "./components/promo/siteOffer"
-import Footer from "./components/sections/footer";
+import SiteFrame from "./admin/siteFrame";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -34,10 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${dmSans.variable} ${newsreader.variable}`}>
       <body className="flex min-h-screen flex-col">
-        <Header />
-        <SiteOffer />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <SiteFrame>{children}</SiteFrame>
       </body>
     </html>
   );

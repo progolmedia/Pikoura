@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import { Check, Search } from "lucide-react";
 import LinkButton from "../ui/linkButton";
+import { db } from "../../lib/firebase";
 
 const TRUST_POINTS: string[] = [
   "Independently researched",
@@ -22,21 +24,33 @@ interface HeroProps {
   imageAlt?: string;
 }
 
-const FALLBACK: HeroSlide[] = [];
+const FALLBACK: HeroSlide[] = [
+  { src: "/images/hero.jpg", alt: "A woman reading in a sunlit, modern home" },
+];
 
 export default function Hero({
   slides,
   imageSrc,
   imageAlt = "A woman reading in a sunlit, modern home",
 }: HeroProps) {
+  const [remote, setRemote] = useState<HeroSlide[]>([]);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (slides && slides.length > 0) return;
+    return onSnapshot(query(collection(db, "heroSlides"), orderBy("order")), (snap) => {
+      setRemote(snap.docs.map((doc) => doc.data() as HeroSlide));
+    });
+  }, [slides]);
+
   const images: HeroSlide[] =
     slides && slides.length > 0
       ? slides
-      : imageSrc
-        ? [{ src: imageSrc, alt: imageAlt }]
-        : FALLBACK;
-
-  const [index, setIndex] = useState(0);
+      : remote.length > 0
+        ? remote
+        : imageSrc
+          ? [{ src: imageSrc, alt: imageAlt }]
+          : FALLBACK;
 
   useEffect(() => {
     if (images.length < 2) return;
@@ -50,18 +64,22 @@ export default function Hero({
     return () => window.clearInterval(timer);
   }, [images.length]);
 
+  useEffect(() => {
+    if (index >= images.length) setIndex(0);
+  }, [images.length, index]);
+
   return (
     <section className="grid border-b border-line lg:min-h-[689px] lg:grid-cols-[52fr_48fr]">
-      <div className="flex flex-col justify-center px-3.5 pb-14 pt-16 lg:pb-[70px] lg:pl-7 lg:pr-10 lg:pt-[108px]">
+      <div className="flex flex-col justify-center px-3.5 pt-16 pb-14 lg:pt-[108px] lg:pr-10 lg:pb-[70px] lg:pl-7">
         <div className="w-full max-w-[504px]">
           <div className="flex items-center gap-[18px] pb-8">
-            <p className="text-[10px] font-bold uppercase leading-[15px] tracking-[1.5px] text-primary">
+            <p className="text-[10px] leading-[15px] font-bold tracking-[1.5px] text-primary uppercase">
               Independent consumer research
             </p>
             <span className="h-px w-[58px] bg-primary" aria-hidden />
           </div>
 
-          <h1 className="pb-7 font-serif text-[44px] font-medium leading-[44px] tracking-[-0.055em] text-ink lg:text-[65.94px] lg:leading-[60px]">
+          <h1 className="pb-7 font-serif text-[44px] leading-[44px] font-medium tracking-[-0.055em] text-ink lg:text-[65.94px] lg:leading-[60px]">
             <span className="block">Smarter choices.</span>
             <em className="block font-normal text-primary">Better decisions.</em>
           </h1>
@@ -89,7 +107,7 @@ export default function Hero({
             {TRUST_POINTS.map((point) => (
               <li
                 key={point}
-                className="flex items-center gap-[5px] text-[10px] font-bold uppercase leading-[15px] tracking-[0.4px] text-ink"
+                className="flex items-center gap-[5px] text-[10px] leading-[15px] font-bold tracking-[0.4px] text-ink uppercase"
               >
                 <Check className="size-3.5 shrink-0" strokeWidth={1.5} aria-hidden />
                 {point}
@@ -127,7 +145,7 @@ export default function Hero({
           aria-hidden
         />
 
-        <p className="pointer-events-none absolute right-3.5 top-[38px] text-[9px] uppercase leading-[13.5px] tracking-[1.17px] text-white lg:right-7">
+        <p className="pointer-events-none absolute top-[38px] right-3.5 text-[9px] leading-[13.5px] tracking-[1.17px] text-white uppercase lg:right-7">
           Evidence-led. Reader-first. Since 2026.
         </p>
 
@@ -135,10 +153,10 @@ export default function Hero({
           className="absolute bottom-0 left-0 w-[327px] max-w-full bg-surface px-[30px] py-7"
           onClick={(event) => event.stopPropagation()}
         >
-          <p className="h-6 pt-[6.5px] text-[10px] font-bold uppercase leading-[15px] tracking-[1.5px] text-ink">
+          <p className="h-6 pt-[6.5px] text-[10px] leading-[15px] font-bold tracking-[1.5px] text-ink uppercase">
             Our promise
           </p>
-          <p className="pb-[18px] pt-[9px] font-serif text-[21px] font-medium leading-[25.2px] text-ink">
+          <p className="pt-[9px] pb-[18px] font-serif text-[21px] leading-[25.2px] font-medium text-ink">
             Clear recommendations, rigorous standards, no hidden agenda.
           </p>
           <LinkButton href="/how-we-review">How we review</LinkButton>
