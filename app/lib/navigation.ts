@@ -46,18 +46,18 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: "How We Review", href: "/how-we-review" },
       { label: "Editorial Policy", href: "/editorial-policy" },
-      { label: "Medical Review", href: "/medical-review" },
-      { label: "Affiliate Disclosure", href: "/affiliate-disclosure" },
-      { label: "Corrections", href: "/corrections" },
+      // { label: "Medical Review", href: "/medical-review" },
+      // { label: "Affiliate Disclosure", href: "/affiliate-disclosure" },
+      // { label: "Corrections", href: "/corrections" },
     ],
   },
   {
     title: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Our Team", href: "/team" },
+      // { label: "Our Team", href: "/team" },
       { label: "Contact", href: "/contact" },
-      { label: "Careers", href: "/careers" },
+      // { label: "Careers", href: "/careers" },
       { label: "Privacy", href: "/privacy" },
     ],
   },

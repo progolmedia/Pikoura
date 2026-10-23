@@ -2,7 +2,7 @@ import type { MagazineSectionData, Quote } from "../lib/types";
 
 const EDITORIAL_QUOTE: Quote = {
   text: "We recommend less, so every recommendation can mean more.",
-  author: "— The Brief editorial team",
+  author: "— Pikoura editorial team",
 };
 
 const LEAD_EXCERPT =
@@ -24,7 +24,7 @@ export const MAGAZINE_SECTIONS: MagazineSectionData[] = [
       image: "/images/categories/gadgets.png",
       imageAlt: "A laptop, headphones, camera and plant on a white desk",
       readTime: "12 min read",
-      badge: "The Brief edit",
+      badge: "Pikoura edit",
       ctaLabel: "Read our findings",
     },
     items: [
@@ -62,7 +62,7 @@ export const MAGAZINE_SECTIONS: MagazineSectionData[] = [
       image: "/images/categories/beauty.png",
       imageAlt: "Beauty devices and products on a pink background",
       readTime: "10 min read",
-      badge: "The Brief edit",
+      badge: "Pikoura edit",
       ctaLabel: "Read our findings",
     },
     items: [
@@ -99,7 +99,7 @@ export const MAGAZINE_SECTIONS: MagazineSectionData[] = [
       image: "/images/categories/meal-delivery.jpg",
       imageAlt: "Plates of prepared meals seen from above",
       readTime: "12 min read",
-      badge: "The Brief edit",
+      badge: "Pikoura edit",
       ctaLabel: "Read our findings",
     },
     items: [

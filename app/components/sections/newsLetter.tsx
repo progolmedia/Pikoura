@@ -8,7 +8,6 @@ export default function Newsletter() {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // TODO: send `email` to Firebase (e.g. an API route that writes to Firestore)
     console.log("Subscribe:", email);
     setEmail("");
   }
@@ -18,7 +17,7 @@ export default function Newsletter() {
       <div className="grid items-end gap-8 lg:grid-cols-2 lg:gap-[90px]">
         <div>
           <p className="h-6 pt-[6.5px] text-[10px] font-bold uppercase leading-[15px] tracking-[1.5px] text-ink">
-            The Brief, delivered
+            Pikoura, delivered
           </p>
           <h2 className="pt-[11px] font-serif text-[40px] font-medium leading-[42px] text-ink lg:text-[49.46px] lg:leading-[46.98px]">
             Better decisions,
@@ -52,7 +51,7 @@ export default function Newsletter() {
               type="submit"
               className="flex h-full shrink-0 items-center gap-4 text-[10px] font-bold uppercase leading-[15px] tracking-[0.9px] text-ink"
             >
-              Join the briefing
+              Join the pikoura
               <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
             </button>
           </form>

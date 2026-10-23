@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
 import { SITE_OFFER } from "../../lib/site-offer";
 
-const STORAGE_KEY = "brief-offer-dismissed";
+const STORAGE_KEY = "Pikoura-offer-dismissed";
 
 export function SiteOffer() {
   const [open, setOpen] = useState(false);

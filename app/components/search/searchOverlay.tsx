@@ -118,7 +118,7 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
       {/* Desktop: search */}
       <div className="mx-auto hidden max-w-3xl px-4 py-16 lg:block">
         <p className="text-[11px] font-semibold tracking-[0.16em] text-ink uppercase">
-          Search the brief
+          Search pikoura
         </p>
 
         <label className="mt-4 flex items-center gap-3 border-b-2 border-ink pb-3">

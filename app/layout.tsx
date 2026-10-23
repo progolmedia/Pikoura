@@ -19,8 +19,8 @@ const newsreader = Newsreader({
 
 export const metadata: Metadata = {
   title: {
-    default: "The Brief",
-    template: "%s | The Brief",
+    default: "Pikoura",
+    template: "%s | Pikoura",
   },
   description:
     "Independent reviews, comparisons and research to help you choose the products and services worth your time and money.",

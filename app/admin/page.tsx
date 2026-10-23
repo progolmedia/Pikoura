@@ -24,7 +24,7 @@ const SECTIONS = [
     label: "Site",
     items: [
       { href: "/admin/offer", title: "Popup", text: "The offer shown across the site." },
-      { href: "/admin/subscribers", title: "Briefing list", text: "Addresses from the weekly briefing." },
+      { href: "/admin/subscribers", title: "Briefing list", text: "Addresses from the weekly Pikoura." },
     ],
   },
 ];

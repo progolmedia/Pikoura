@@ -54,7 +54,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     <div className="min-h-screen bg-[#f7f6f3] text-ink lg:grid lg:grid-cols-[240px_1fr]">
       <aside className="border-b border-line bg-surface lg:min-h-screen lg:border-r lg:border-b-0">
         <div className="px-6 pt-7 pb-4">
-          <p className="font-serif text-[28px] leading-none">The Brief</p>
+          <p className="font-serif text-[28px] leading-none">Pikoura</p>
           <p className="pt-2 text-[10px] tracking-[0.2em] text-subtle uppercase">Desk</p>
         </div>
         <nav className="flex gap-6 overflow-x-auto px-4 pb-4 lg:block lg:px-3 lg:pb-8">

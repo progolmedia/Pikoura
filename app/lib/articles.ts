@@ -64,7 +64,7 @@ export const EDITORS_PICKS: Article[] = [
     title: "The smart home devices that are actually worth adding",
     image: "/images/categories/gadgets.png",
     readTime: "8 min read",
-    author: "By The Brief team",
+    author: "By Pikoura team",
   },
   {
     href: "/beauty/beauty-devices-for-your-routine",
@@ -72,7 +72,7 @@ export const EDITORS_PICKS: Article[] = [
     title: "Seven beauty devices that earned a place in our routine",
     image: "/images/categories/beauty.png",
     readTime: "10 min read",
-    author: "By The Brief team",
+    author: "By Pikoura team",
   },
   {
     href: "/meal-delivery/services-for-every-week",
@@ -80,6 +80,6 @@ export const EDITORS_PICKS: Article[] = [
     title: "Meal delivery services for every kind of week",
     image: "/images/categories/meal-delivery.jpg",
     readTime: "12 min read",
-    author: "By The Brief team",
+    author: "By Pikoura team",
   },
 ];
