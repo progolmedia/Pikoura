@@ -1,79 +1,121 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowRight, X } from "lucide-react";
-import { SITE_OFFER } from "../../lib/site-offer";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import OfferCard from "./offerCard";
+import { markDismissed, pickOffer, wasDismissed } from "../../lib/offers/match";
+import type { OfferDoc } from "../../lib/types";
 
-const STORAGE_KEY = "Pikoura-offer-dismissed";
+interface Props {
+  offers: OfferDoc[];
+  categorySlugs: string[];
+}
 
-export function SiteOffer() {
-  const [open, setOpen] = useState(false);
+export function SiteOffer({ offers, categorySlugs }: Props) {
+  const pathname = usePathname();
+  const dialog = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<{ offer: OfferDoc; path: string } | null>(null);
 
+  // the popup belongs to the page it opened on, so it disappears when you navigate
+  const shown = active && active.path === pathname ? active.offer : null;
+
+  // decide whether, and when, this page shows an offer
   useEffect(() => {
-    if (!SITE_OFFER.enabled) return;
-    if (sessionStorage.getItem(STORAGE_KEY)) return;
+    const offer = pickOffer(offers, pathname, categorySlugs);
+    if (!offer || wasDismissed(offer)) return;
 
     const show = () => {
-      if (sessionStorage.getItem(STORAGE_KEY)) return;
-      setOpen(true);
+      if (!wasDismissed(offer)) setActive({ offer, path: pathname });
     };
-
+    const timer = window.setTimeout(show, Math.max(0, offer.delaySeconds) * 1000);
     const onLeave = (event: MouseEvent) => {
       if (event.clientY <= 0) show();
     };
+    if (offer.exitIntent) document.addEventListener("mouseout", onLeave);
 
-    const timer = window.setTimeout(show, 20000);
-    document.addEventListener("mouseout", onLeave);
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener("mouseout", onLeave);
     };
-  }, []);
+  }, [offers, pathname, categorySlugs]);
 
-  function close() {
-    sessionStorage.setItem(STORAGE_KEY, "1");
-    setOpen(false);
-  }
+  const close = useCallback(() => {
+    if (shown) markDismissed(shown);
+    setActive(null);
+  }, [shown]);
 
-  if (!open) return null;
+  // keyboard, scroll lock and focus while it is open
+  useEffect(() => {
+    if (!shown) return;
+
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog.current?.focus();
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+        return;
+      }
+      if (event.key !== "Tab" || !dialog.current) return;
+
+      const items = Array.from(
+        dialog.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const here = document.activeElement;
+
+      if (event.shiftKey && (here === first || here === dialog.current)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && here === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, [shown, close]);
+
+  if (!shown) return null;
+
+  const hasMedia = !!shown.media?.src;
 
   return (
-    <div className="fixed inset-0 z-[70] grid place-items-center bg-ink/50 px-4">
+    <div className="fixed inset-0 z-[70] animate-offer-fade overflow-y-auto bg-ink/60 backdrop-blur-sm motion-reduce:animate-none">
       <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="site-offer-title"
-        className="relative w-full max-w-md rounded-3xl bg-surface px-8 py-10 text-center shadow-xl"
+        className="flex min-h-full items-center justify-center p-4"
+        onMouseDown={(event) => {
+          if (event.target === event.currentTarget) close();
+        }}
       >
-        <button
-          type="button"
-          aria-label="Close"
-          onClick={close}
-          className="absolute top-4 right-4 grid size-9 place-items-center rounded-full border border-primary text-primary"
+        <div
+          ref={dialog}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="site-offer-title"
+          tabIndex={-1}
+          className={`w-full animate-offer-in outline-none motion-reduce:animate-none ${
+            hasMedia ? "max-w-3xl" : "max-w-md"
+          }`}
         >
-          <X className="size-4" />
-        </button>
-
-        <p className="mx-auto w-fit rounded-md bg-primary px-3 py-1 text-sm font-semibold text-cream">
-          {SITE_OFFER.score}
-          <span className="font-normal text-cream/80">/{SITE_OFFER.scoreOutOf}</span>
-        </p>
-
-        <h2 id="site-offer-title" className="mt-5 font-serif text-3xl leading-tight">
-          {SITE_OFFER.title}
-        </h2>
-        <p className="mt-3 text-sm leading-relaxed text-body">{SITE_OFFER.body}</p>
-
-        <a
-          href={SITE_OFFER.href}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-cream"
-        >
-          {SITE_OFFER.cta} <ArrowRight className="size-4" />
-        </a>
-
-        <button type="button" onClick={close} className="mt-4 text-sm text-ink underline">
-          {SITE_OFFER.dismiss}
-        </button>
+          <OfferCard
+            offer={shown}
+            titleId="site-offer-title"
+            onClose={close}
+            onCta={() => markDismissed(shown)}
+          />
+        </div>
       </div>
     </div>
   );

@@ -3,11 +3,31 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Bookmark, Check, Minus, Plus, Star } from "lucide-react";
-import { SECTIONS, type ReviewPageData } from "../../lib/reviews";
+import type { ReviewPageData } from "../../lib/types";
+
+function ExtraSection({ section }: { section: { id: string; label: string; html: string } }) {
+  return (
+    <section id={section.id} className="mt-12 scroll-mt-24 border-t border-line pt-8">
+      <h2 className="font-serif text-4xl">{section.label}</h2>
+      <div className="rich-text mt-4" dangerouslySetInnerHTML={{ __html: section.html }} />
+    </section>
+  );
+}
 
 export function ReviewPage({ data }: { data: ReviewPageData }) {
   const [open, setOpen] = useState(0);
-
+  const extras = data.extraSections ?? [];
+  const middle = extras.filter((s) => s.id !== "sources");
+  const last = extras.filter((s) => s.id === "sources");
+  const toc = [
+    { id: "quick-take", label: "The quick take" },
+    { id: "pros-cons", label: "Pros & cons" },
+    { id: "how-it-works", label: "How it works" },
+    ...middle.map(({ id, label }) => ({ id, label })),
+    { id: "faq", label: "FAQ" },
+    ...last.map(({ id, label }) => ({ id, label })),
+  ];
+  
   return (
     <article className="bg-paper">
       <div className="mx-auto max-w-6xl px-4 pt-8 md:px-6">
@@ -100,10 +120,10 @@ export function ReviewPage({ data }: { data: ReviewPageData }) {
               In this review
             </p>
             <ol className="mt-4 space-y-3 text-sm">
-              {SECTIONS.map((section, i) => (
+              {toc.map((section, i) => (
                 <li key={section.id}>
                   <a href={`#${section.id}`} className="text-body hover:text-ink">
-                    <span className="mr-2 text-xs text-subtle">0{i + 1}</span>
+                    <span className="mr-2 text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
                     {section.label}
                   </a>
                 </li>
@@ -163,7 +183,9 @@ export function ReviewPage({ data }: { data: ReviewPageData }) {
               )}
             </section>
 
-            <section id="faq" className="mt-12 scroll-mt-24 border-t border-line pt-8 pb-20">
+            {middle.map((s) => <ExtraSection key={s.id} section={s} />)}
+
+            <section id="faq" className="mt-12 scroll-mt-24 border-t border-line pt-8">
               <h2 className="font-serif text-4xl">Frequently asked questions</h2>
               <ul className="mt-6 divide-y divide-line border-t border-line">
                 {data.faqs.map((faq, i) => {
@@ -185,6 +207,8 @@ export function ReviewPage({ data }: { data: ReviewPageData }) {
                 })}
               </ul>
             </section>
+            {last.map((s) => <ExtraSection key={s.id} section={s} />)}
+            <div className="h-20" />
           </div>
 
           <aside className="h-fit border border-line p-5 lg:sticky lg:top-24">

@@ -1,25 +1,9 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import { TrendingUp } from "lucide-react";
-import { db } from "../../lib/firebase";
-import { TRENDING, type TrendingItem } from "../../lib/trending";
+import type { TrendingItem } from "../../lib/types";
 
-export default function TrendingBar() {
-  const [items, setItems] = useState<TrendingItem[]>(TRENDING);
-
-  useEffect(() => {
-    const unsub = onSnapshot(query(collection(db, "trending"), orderBy("order")), (snap) => {
-      if (snap.empty) {
-        setItems(TRENDING);
-        return;
-      }
-      setItems(snap.docs.map((doc) => doc.data() as TrendingItem));
-    });
-    return unsub;
-  }, []);
+export default function TrendingBar({ items }: { items: TrendingItem[] }) {
+  if (items.length === 0) return null;
 
   return (
     <div className="flex items-center gap-[11px] overflow-hidden py-4 pl-3.5 lg:py-[25px] lg:pl-[34px]">

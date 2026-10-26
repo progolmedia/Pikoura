@@ -5,9 +5,8 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
 import Logo from "../ui/logo";
-import { EXPLORE_LINKS } from "../../lib/navigation";
-
-type Kind = "review" | "comparison" | "best-of";
+import { getSearchIndex, type SearchItem } from "../../lib/firestore";
+import type { NavItem } from "../../lib/types";
 
 const FILTERS = [
   { id: "all", label: "All" },
@@ -19,22 +18,25 @@ const FILTERS = [
 
 type FilterId = (typeof FILTERS)[number]["id"];
 
-const POPULAR: { kind: Kind; label: string; title: string; href: string }[] = [
-  { kind: "best-of", label: "Best of", title: "Best Online Weight Loss Programs", href: "/health/weight-loss/best-of" },
-  { kind: "review", label: "Review", title: "Modern Health Review: Our Expert Verdict", href: "/health/modern-health" },
-  { kind: "comparison", label: "Comparison", title: "Modern Health vs WellPath", href: "/health/modern-health-vs-wellpath" },
-  { kind: "review", label: "Review", title: "Best Air Purifiers for Cleaner Indoor Air", href: "/home-kitchen/air-purifiers" },
-];
-
 const MOBILE_LINKS = [
   { label: "Comparisons", href: "/comparisons" },
   { label: "How We Review", href: "/how-we-review" },
 ];
 
-export default function SearchOverlay({ onClose }: { onClose: () => void }) {
+interface Props {
+  exploreLinks: NavItem[];
+  onClose: () => void;
+}
+
+export default function SearchOverlay({ exploreLinks, onClose }: Props) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FilterId>("all");
   const [mounted, setMounted] = useState(false);
+  const [index, setIndex] = useState<SearchItem[]>([]);
+
+  useEffect(() => {
+    getSearchIndex().then(setIndex).catch(() => {});
+  }, []);
 
   useEffect(() => {
     setMounted(true);
@@ -53,17 +55,23 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
   const q = query.trim().toLowerCase();
 
   const categories = useMemo(
-    () => EXPLORE_LINKS.filter((item) => item.label.toLowerCase().includes(q)),
-    [q],
+    () => exploreLinks.filter((item) => item.label.toLowerCase().includes(q)),
+    [exploreLinks, q],
   );
 
-  const popular = useMemo(
+  const results = useMemo(
     () =>
-      POPULAR.filter((item) => {
-        const matchesFilter = filter === "all" || filter === item.kind;
-        return matchesFilter && item.title.toLowerCase().includes(q);
-      }),
-    [filter, q],
+      index
+        .filter((item) => {
+          const matchesFilter = filter === "all" || filter === item.kind;
+          const matchesText =
+            q === "" ||
+            item.title.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q);
+          return matchesFilter && matchesText;
+        })
+        .slice(0, q ? 20 : 6),
+    [index, filter, q],
   );
 
   const showCategories = filter === "all" || filter === "category";
@@ -93,7 +101,7 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
           Explore our coverage
         </p>
         <ul className="mt-4 border-t border-line">
-          {EXPLORE_LINKS.map((item, index) => (
+          {exploreLinks.map((item, i) => (
             <li key={item.href}>
               <Link
                 href={item.href}
@@ -101,7 +109,7 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
                 className="flex items-baseline justify-between border-b border-line py-4"
               >
                 <span className="font-serif text-3xl">{item.label}</span>
-                <span className="text-xs text-subtle">0{index + 1}</span>
+                <span className="text-xs text-subtle">0{i + 1}</span>
               </Link>
             </li>
           ))}
@@ -152,7 +160,7 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
 
         {showCategories && (
           <ul className="mt-10 border-t border-line">
-            {categories.map((item, index) => (
+            {categories.map((item, i) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -160,7 +168,7 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
                   className="flex items-baseline justify-between border-b border-line py-5"
                 >
                   <span className="font-serif text-3xl">{item.label}</span>
-                  <span className="text-xs text-subtle">0{index + 1}</span>
+                  <span className="text-xs text-subtle">0{i + 1}</span>
                 </Link>
               </li>
             ))}
@@ -170,13 +178,13 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
         {filter !== "category" && (
           <section className={showCategories ? "mt-8" : "mt-10"}>
             <p className="text-[11px] font-semibold tracking-[0.16em] text-ink uppercase">
-              Popular right now
+              {q ? "Results" : "Latest"}
             </p>
             <ul className="mt-4 border-t border-line">
-              {popular.length === 0 && (
+              {results.length === 0 && (
                 <li className="border-b border-line py-5 text-sm text-subtle">No matches.</li>
               )}
-              {popular.map((item) => (
+              {results.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

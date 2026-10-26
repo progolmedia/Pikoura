@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check, Star } from "lucide-react";
-import type { RoundupPageData, RoundupPick } from "../../lib/roundups";
+import type { RoundupPageData, RoundupPick } from "../../lib/types";
 
 function Stars({ score }: { score: string }) {
   return (
@@ -62,9 +62,11 @@ function PickCard({ pick }: { pick: RoundupPick }) {
         >
           Check price <ArrowRight className="size-4" />
         </a>
-        <Link href={pick.reviewHref} className="mt-3 text-center text-xs text-subtle underline">
-          Read full review
-        </Link>
+        {pick.reviewHref && (
+          <Link href={pick.reviewHref} className="mt-3 text-center text-xs text-subtle underline">
+            Read full review
+          </Link>
+        )}
       </div>
     </article>
   );

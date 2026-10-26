@@ -5,12 +5,14 @@ import Link from "next/link";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import Logo from "../ui/logo";
 import SearchOverlay from "../search/searchOverlay";
-import { NAV_LINKS } from "../../lib/navigation";
+import type { NavLink } from "../../lib/types";
 
-export default function Header() {
+export default function Header({ links }: { links: NavLink[] }) {
   const [otherOpen, setOtherOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-
+  const exploreLinks = links.flatMap((l) =>
+    l.children ? l.children : l.href ? [{ label: l.label, href: l.href }] : [],
+  );
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-[14px]">
@@ -21,7 +23,7 @@ export default function Header() {
             aria-label="Primary navigation"
             className="hidden flex-1 items-center justify-center gap-[17px] lg:flex"
           >
-            {NAV_LINKS.map((link) =>
+            {links.map((link) =>
               link.children ? (
                 <div
                   key={link.label}
@@ -100,7 +102,7 @@ export default function Header() {
         </div>
       </header>
 
-      {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
+      {searchOpen && <SearchOverlay exploreLinks={exploreLinks} onClose={() => setSearchOpen(false)} />}
     </>
   );
 }

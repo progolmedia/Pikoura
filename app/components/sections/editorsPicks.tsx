@@ -1,36 +1,9 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import ArticleCard from "../ui/articleCard";
 import SectionHeading from "../ui/sectionHeading";
-import { EDITORS_PICKS } from "../../lib/articles";
-import { db } from "../../lib/firebase";
 import type { Article } from "../../lib/types";
 
-export default function EditorsPicks() {
-  const [items, setItems] = useState<Article[] | null>(null);
-
-  useEffect(() => {
-    return onSnapshot(query(collection(db, "articles"), orderBy("order")), (snap) => {
-      const picks = snap.docs
-        .map((doc) => doc.data())
-        .filter((article) => article.placement === "editors-pick")
-        .map((article) => ({
-          href: article.href,
-          category: article.category,
-          title: article.title,
-          excerpt: article.excerpt,
-          image: article.image,
-          readTime: article.readTime,
-          author: article.author,
-        }));
-      setItems(picks);
-    });
-  }, []);
-
-  const list = items && items.length > 0 ? items : EDITORS_PICKS;
-  const [featured, ...rest] = list;
+export default function EditorsPicks({ articles }: { articles: Article[] }) {
+  const [featured, ...rest] = articles;
   if (!featured) return null;
 
   return (

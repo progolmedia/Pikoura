@@ -4,9 +4,9 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CATEGORIES } from "../../lib/categories";
+import type { Category } from "../../lib/types";
 
-export default function CategoryRail() {
+export default function CategoryRail({ categories }: { categories: Category[] }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -39,7 +39,7 @@ export default function CategoryRail() {
     <section className="mx-auto max-w-[1099px] px-3.5 pt-10 pb-16 lg:px-5 lg:pt-[60px] lg:pb-20">
       <div className="flex items-start justify-between border-b border-ink pb-[15px] text-[10px] font-bold uppercase leading-[15px] tracking-[1.4px] text-ink">
         <h2>Explore by category</h2>
-        <span>01 — 06</span>
+        <span>01 — {String(categories.length).padStart(2, "0")}</span>
       </div>
 
       <div
@@ -47,7 +47,7 @@ export default function CategoryRail() {
         onScroll={onScroll}
         className="flex snap-x snap-mandatory gap-0 overflow-x-auto border-l border-line [scrollbar-width:none] lg:grid lg:grid-cols-6 lg:overflow-visible [&::-webkit-scrollbar]:hidden"
       >
-        {CATEGORIES.map((category, index) => (
+        {categories.map((category, index) => (
           <Link
             key={category.href}
             href={category.href}
@@ -88,7 +88,7 @@ export default function CategoryRail() {
       </div>
 
       <div className="flex justify-center gap-2 pt-5 lg:hidden">
-        {CATEGORIES.map((category, index) => (
+        {categories.map((category, index) => (
           <button
             key={category.href}
             type="button"

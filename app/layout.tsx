@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Newsreader } from "next/font/google";
-import SiteFrame from "./admin/siteFrame";
+import SiteFrame from "./components/layout/siteFrame";
+import { getActiveOffers, getSiteSettings, listCategories } from "./lib/firestore";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -18,21 +19,33 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Pikoura",
-    template: "%s | Pikoura",
-  },
+  title: { default: "Pikoura", template: "%s | Pikoura" },
   description:
     "Independent reviews, comparisons and research to help you choose the products and services worth your time and money.",
 };
 
-export default function RootLayout({
+export const revalidate = 60;
+
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const [site, offers, categories] = await Promise.all([
+    getSiteSettings(),
+    getActiveOffers(),
+    listCategories().catch(() => []),
+  ]);
+
   return (
     <html lang="en" className={`${dmSans.variable} ${newsreader.variable}`}>
       <body className="flex min-h-screen flex-col">
-        <SiteFrame>{children}</SiteFrame>
+        <SiteFrame
+          navLinks={site?.navLinks ?? []}
+          footerColumns={site?.footerColumns ?? []}
+          offers={offers}
+          categorySlugs={categories.map((c) => c.slug)}
+        >
+          {children}
+        </SiteFrame>
       </body>
     </html>
   );

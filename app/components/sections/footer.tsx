@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Logo from "../ui/logo";
-import { FOOTER_COLUMNS } from "../../lib/navigation";
+import type { FooterColumn } from "../../lib/types";
 
-export default function Footer() {
+export default function Footer({ columns }: { columns: FooterColumn[] }) {
   return (
     <footer className="bg-footer">
       {/* Top part: brand + link columns */}
@@ -17,7 +17,7 @@ export default function Footer() {
 
           {/* Mobile: 2 columns (Company wraps to row 2). Desktop: 3 columns. */}
           <div className="grid grid-cols-2 gap-[45px] lg:grid-cols-3">
-            {FOOTER_COLUMNS.map((column) => (
+            {columns.map((column) => (
               <nav key={column.title} aria-label={column.title}>
                 <h3 className="pb-2 text-[9px] font-bold uppercase tracking-[1.26px] text-footer-label">
                   {column.title}

@@ -15,6 +15,19 @@
 }
 
 @theme {
+  --animate-offer-fade: offer-fade 220ms ease-out;
+  --animate-offer-in: offer-in 340ms cubic-bezier(0.16, 1, 0.3, 1);
+  @keyframes offer-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes offer-in {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@theme {
   /* Page + surfaces */
   --color-paper: #f5f3ee; /* ESTIMATE: verify the page background fill in Figma */
   --color-surface: #fbfaf7;
@@ -62,4 +75,24 @@
   body {
     @apply bg-paper font-sans text-ink antialiased;
   }
+}
+
+@layer components {
+  .rich-text { @apply text-sm leading-relaxed text-body; }
+  .rich-text > * + * { @apply mt-4; }
+  .rich-text h2 { @apply mt-8 font-serif text-3xl text-ink; }
+  .rich-text h3 { @apply mt-6 font-serif text-2xl text-ink; }
+  .rich-text a { @apply text-primary underline; }
+  .rich-text ul { @apply list-disc pl-5; }
+  .rich-text ol { @apply list-decimal pl-5; }
+  .rich-text blockquote { @apply border-l-2 border-primary pl-4 font-serif text-xl text-primary; }
+  .rich-text img { @apply h-auto max-w-full; }
+  .rich-text table { @apply w-full border-collapse text-left; }
+  .rich-text th, .rich-text td { @apply border border-line px-3 py-2; }
+  .rich-text table { table-layout: fixed; }
+  .rich-text td > p, .rich-text th > p { margin: 0; }
+  .rich-text th { @apply bg-panel; }
+  .rich-text .selectedCell { background: var(--color-sage); }
+  .rich-text mark { padding: 0 0.15em; }
+  .rich-text img.ProseMirror-selectednode { outline: 2px solid var(--color-primary); }
 }

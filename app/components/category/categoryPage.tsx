@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
-import type { CategoryPageData } from "../../lib/category-pages";
+import type { CategoryPageData } from "../../lib/types";
 import HowWeReview from "../sections/howWeReview";
 
 export function CategoryPage({ data }: { data: CategoryPageData }) {

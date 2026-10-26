@@ -3,11 +3,12 @@ import { CircleCheck } from "lucide-react";
 import LinkButton from "../ui/linkButton";
 import SectionHeading from "../ui/sectionHeading";
 import TextLink from "../ui/textLink";
-import { HEALTH_ARTICLES } from "../../lib/articles";
+import type { Article } from "../../lib/types";
 
-export default function HealthSection() {
-  const [featured, ...rest] = HEALTH_ARTICLES;
-
+export default function HealthSection({ articles }: { articles: Article[] }) {
+  const [featured, ...rest] = articles;
+  if (!featured) return null;
+  
   return (
     <section className="bg-sage py-24">
       <div className="mx-auto max-w-[1099px] px-3.5 lg:px-5">
