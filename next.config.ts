@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "storage.googleapis.com" },
     ],
   },
+  serverExternalPackages: ["firebase-admin"],
 };
 
 export default nextConfig;

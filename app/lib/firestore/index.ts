@@ -6,3 +6,4 @@ export * from "./articles";
 export * from "./homepage";
 export * from "./search";
 export * from "./offers";
+export * from "./pages";

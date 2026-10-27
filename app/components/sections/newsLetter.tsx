@@ -1,15 +1,46 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Loader2 } from "lucide-react";
+import { subscribe } from "../../lib/subscribe";
+
+type Status = "idle" | "sending" | "done" | "invalid" | "error";
+
+const MESSAGE: Record<Exclude<Status, "idle" | "sending">, string> = {
+  done: "Thanks. You're on the list.",
+  invalid: "Please enter a valid email address.",
+  error: "Something went wrong. Please try again.",
+};
 
 export default function Newsletter() {
-  const [email, setEmail] = useState<string>("");
+  const [email, setEmail] = useState("");
+  const [trap, setTrap] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    console.log("Subscribe:", email);
-    setEmail("");
+    if (status === "sending") return;
+
+    // Bots fill in hidden fields. Pretend it worked and save nothing.
+    if (trap) {
+      setStatus("done");
+      setEmail("");
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      const result = await subscribe(email);
+      if (result === "invalid") {
+        setStatus("invalid");
+        return;
+      }
+      setStatus("done");
+      setEmail("");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -33,7 +64,8 @@ export default function Newsletter() {
 
           <form
             onSubmit={handleSubmit}
-            className="mt-4 flex h-[57px] items-center border-b border-ink"
+            noValidate
+            className="relative mt-4 flex h-[57px] items-center border-b border-ink"
           >
             <label htmlFor="newsletter-email" className="sr-only">
               Email address
@@ -43,21 +75,52 @@ export default function Newsletter() {
               type="email"
               required
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (status !== "sending") setStatus("idle");
+              }}
               placeholder="Your email address"
               className="h-full min-w-0 flex-1 bg-transparent px-[3px] text-base text-ink outline-none placeholder:text-ink/50"
             />
+
+            {/* hidden trap field for bots */}
+            <input
+              type="text"
+              name="website"
+              value={trap}
+              onChange={(e) => setTrap(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden
+              className="absolute -left-[9999px] size-0 opacity-0"
+            />
+
             <button
               type="submit"
-              className="flex h-full shrink-0 items-center gap-4 text-[10px] font-bold uppercase leading-[15px] tracking-[0.9px] text-ink"
+              disabled={status === "sending"}
+              className="flex h-full shrink-0 items-center gap-4 text-[10px] font-bold uppercase leading-[15px] tracking-[0.9px] text-ink disabled:opacity-60"
             >
               Join the pikoura
-              <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
+              {status === "sending" ? (
+                <Loader2 className="size-4 animate-spin" aria-hidden />
+              ) : (
+                <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
+              )}
             </button>
           </form>
 
-          <p className="pt-[13px] text-[9px] leading-[13.5px] text-subtle">
-            By subscribing, you agree to our privacy policy.
+          <p role="status" className="pt-[13px] text-[9px] leading-[13.5px] text-subtle">
+            {status === "idle" || status === "sending" ? (
+              <>
+                By subscribing, you agree to our{" "}
+                <Link href="/privacy" className="underline">
+                  privacy policy
+                </Link>
+                .
+              </>
+            ) : (
+              MESSAGE[status]
+            )}
           </p>
         </div>
       </div>

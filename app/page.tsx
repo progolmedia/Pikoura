@@ -20,7 +20,7 @@ export default async function HomePage() {
   return (
     <>
       <TrendingBar items={site?.trending ?? []} />
-      <Hero />
+      <Hero config={home?.hero} />
       <CategoryRail
         categories={categories.map(({ title, description, href, image }) => ({
           title,

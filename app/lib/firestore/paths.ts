@@ -6,6 +6,7 @@ export const COL = {
   subscribers: "subscribers",
   media: "media",
   offers: "offers",
+  pages: "pages"
 } as const;
 
 /** Documents inside the "settings" collection. */

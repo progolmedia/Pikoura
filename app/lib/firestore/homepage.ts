@@ -1,9 +1,10 @@
-import type { ArticleDoc, MagazineSectionData } from "../types";
+import type { ArticleDoc, HeroConfig, MagazineSectionData } from "../types";
 import { getArticlesBySlugs, getPublishedArticle } from "./articles";
 import { getHomepageConfig } from "./settings";
 
 export interface HomepageData {
   editorsPicks: ArticleDoc[];
+  hero?: HeroConfig;
   healthArticles: ArticleDoc[];
   magazineSections: MagazineSectionData[];
 }
@@ -31,6 +32,7 @@ export async function getHomepage(): Promise<HomepageData | null> {
 
   return {
     editorsPicks,
+    hero: cfg.hero,
     healthArticles,
     magazineSections: magazineSections.filter(
       (s): s is MagazineSectionData => s !== null,

@@ -223,6 +223,7 @@ export interface HomepageConfig {
   healthArticles: string[]; // article slugs, first = big card
   magazineSections: MagazineSectionConfig[];
   howWeReview?: HowWeReviewConfig;
+  hero?: HeroConfig;
 }
 
 export interface HowWeReviewConfig {
@@ -241,6 +242,7 @@ export interface SiteSettings {
   navLinks: NavLink[];
   footerColumns: FooterColumn[];
   trending: TrendingItem[];
+  footer?: FooterContent;
 }
 
 export interface SiteOffer {
@@ -290,4 +292,48 @@ export interface OfferDoc {
   endsAt?: number;
   createdAt: number;
   updatedAt: number;
+}
+
+export interface HeroSlide {
+  src: string;
+  alt: string;
+}
+
+export interface HeroConfig {
+  eyebrow: string;
+  headline: string;
+  headlineItalic: string;
+  body: string;
+  searchPlaceholder: string;
+  trustPoints: string[];
+  slides: HeroSlide[];
+  imageNote: string;
+  promiseLabel: string;
+  promiseText: string;
+  promiseCtaLabel: string;
+  promiseCtaHref: string;
+}
+
+export interface FooterContent {
+  tagline: string;
+  copyright: string;
+  disclaimer: string;
+  region: string;
+}
+
+export interface PageDoc {
+  slug: string;
+  title: string;
+  status: ContentStatus;
+  bodyHtml: string;
+  description?: string;
+  createdAt: number;
+  updatedAt: number;
+  publishedAt?: number;
+}
+
+export interface SubscriberDoc {
+  email: string;
+  createdAt: number;
+  source?: string;
 }

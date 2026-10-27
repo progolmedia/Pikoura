@@ -1,8 +1,15 @@
 import Link from "next/link";
 import Logo from "../ui/logo";
-import type { FooterColumn } from "../../lib/types";
+import type { FooterColumn, FooterContent } from "../../lib/types";
+import { DEFAULT_FOOTER } from "../../lib/siteDefaults";
 
-export default function Footer({ columns }: { columns: FooterColumn[] }) {
+  export default function Footer({
+    columns,
+    content = DEFAULT_FOOTER,
+  }: {
+    columns: FooterColumn[];
+    content?: FooterContent;
+  }) {
   return (
     <footer className="bg-footer">
       {/* Top part: brand + link columns */}
@@ -11,7 +18,7 @@ export default function Footer({ columns }: { columns: FooterColumn[] }) {
           <div>
             <Logo variant="light" showDot className="text-2xl lg:text-[27px]" />
             <p className="max-w-[300px] pb-[25px] pt-[22px] font-serif text-2xl leading-[30px] text-footer-tagline lg:pb-[55px]">
-              Independent research for the decisions that shape everyday life.
+              {content.tagline}
             </p>
           </div>
 
@@ -43,10 +50,9 @@ export default function Footer({ columns }: { columns: FooterColumn[] }) {
       {/* Bottom bar */}
       <div className="mx-auto max-w-[1059px] px-3.5 lg:px-5">
         <div className="grid gap-2.5 border-t border-footer-line py-5 text-[8px] uppercase leading-[12px] tracking-[0.56px] text-footer-meta lg:min-h-[75px] lg:grid-cols-[1fr_2fr_1fr] lg:items-center lg:py-0">
-          <p>© 2026 The Brief Media, Inc.</p>
+          <p>{content.copyright}</p>.
           <p className="lg:text-center">
-            The content on this site is for informational purposes only and is
-            not a substitute for professional medical advice.
+            {content.disclaimer}
           </p>
           <p className="lg:text-right">US · EN</p>
         </div>

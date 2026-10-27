@@ -1,4 +1,4 @@
-import type { HowWeReviewConfig } from "./types";
+import type { HeroConfig, HowWeReviewConfig } from "./types";
 
 export const DEFAULT_HOW_WE_REVIEW: HowWeReviewConfig = {
   eyebrow: "The standard behind every story",
@@ -19,4 +19,19 @@ export const DEFAULT_HOW_WE_REVIEW: HowWeReviewConfig = {
     { label: "Medical Review", href: "/medical-review" },
     { label: "Corrections Policy", href: "/corrections-policy" },
   ],
+};
+
+export const DEFAULT_HERO: HeroConfig = {
+  eyebrow: "Independent consumer research",
+  headline: "Smarter choices.",
+  headlineItalic: "Better decisions.",
+  body: "Independent reviews, comparisons and research to help you choose the products and services worth your time and money.",
+  searchPlaceholder: "Search products, brands or categories...",
+  trustPoints: ["Independently researched", "Expert reviewed", "Always transparent"],
+  slides: [{ src: "/images/hero.jpg", alt: "A woman reading in a sunlit, modern home" }],
+  imageNote: "Evidence-led. Reader-first. Since 2026.",
+  promiseLabel: "Our promise",
+  promiseText: "Clear recommendations, rigorous standards, no hidden agenda.",
+  promiseCtaLabel: "How we review",
+  promiseCtaHref: "/how-we-review",
 };

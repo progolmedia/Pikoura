@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { saveHomepage } from "../../../lib/admin/homepage";
 import { useUnsavedWarning } from "../../../lib/admin/useUnsavedWarning";
-import { DEFAULT_HOW_WE_REVIEW } from "../../../lib/homepageDefaults";
+import { DEFAULT_HERO, DEFAULT_HOW_WE_REVIEW } from "../../../lib/homepageDefaults";
 import type { ArticleDoc, CategoryDoc, HomepageConfig, HowWeReviewConfig } from "../../../lib/types";
 import FormSection from "../ui/formSection";
 import PageHeader from "../ui/pageHeader";
@@ -13,6 +13,7 @@ import SaveBar from "../ui/saveBar";
 import { useToast } from "../ui/toast";
 import ArticleListEditor from "./articleListEditor";
 import HowWeReviewEditor from "./howWeReviewEditor";
+import HeroEditor from "./heroEditor";
 import MagazineSectionsEditor from "./magazineSectionsEditor";
 
 interface Props {
@@ -33,10 +34,13 @@ export default function HomepageForm({ initial, articles, categories }: Props) {
 
   const set = (patch: Partial<HomepageConfig>) => setDraft((d) => ({ ...d, ...patch }));
   const how = draft.howWeReview ?? DEFAULT_HOW_WE_REVIEW;
+  const hero = draft.hero ?? DEFAULT_HERO;
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+
+    if (!hero.headline.trim()) return setError("Add the hero headline.");
 
     if (draft.editorsPicks.filter(Boolean).length === 0)
       return setError("Choose at least one Editor's pick.");
@@ -91,6 +95,10 @@ export default function HomepageForm({ initial, articles, categories }: Props) {
           {error}
         </p>
       )}
+
+      <FormSection title="Hero" description="The big opening section at the top of the homepage.">
+        <HeroEditor value={hero} onChange={(next) => set({ hero: next })} />
+      </FormSection>
 
       <FormSection
         title="Editor's picks"

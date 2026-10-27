@@ -41,6 +41,7 @@ export default async function RootLayout({
         <SiteFrame
           navLinks={site?.navLinks ?? []}
           footerColumns={site?.footerColumns ?? []}
+          footer={site?.footer}
           offers={offers}
           categorySlugs={categories.map((c) => c.slug)}
         >
