@@ -78,7 +78,7 @@ articles.set("modern-health", {
 
 // ---- categories ----
 const pages = [HEALTH, GADGETS, BEAUTY, MEAL_DELIVERY, HOME_KITCHEN, DENTAL];
-const categories: CategoryDoc[] = categories.map((c, i) => {
+const categories: CategoryDoc[] = CATEGORIES.map((c, i) => {
   const slug = catOf(c.href);
   return {
     ...c,
