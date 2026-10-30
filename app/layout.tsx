@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Newsreader } from "next/font/google";
 import SiteFrame from "./components/layout/siteFrame";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { getActiveOffers, getSiteSettings, listCategories } from "./lib/firestore";
 import "./globals.css";
 
@@ -45,6 +46,7 @@ export default async function RootLayout({
           offers={offers}
           categorySlugs={categories.map((c) => c.slug)}
         >
+          {process.env.NODE_ENV === "production" && <GoogleAnalytics gaId="G-7M4LGSKDJ4" />}
           {children}
         </SiteFrame>
       </body>
