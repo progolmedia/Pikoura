@@ -6,10 +6,11 @@ import { X } from "lucide-react";
 interface Props {
   title: string;
   onClose: () => void;
+  wide?: boolean;
   children: React.ReactNode;
 }
 
-export default function Modal({ title, onClose, children }: Props) {
+export default function Modal({ title, onClose, wide, children }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -30,7 +31,7 @@ export default function Modal({ title, onClose, children }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label={title}
-          className="relative w-full max-w-md bg-surface p-6 shadow-xl"
+          className={`relative w-full bg-surface p-6 shadow-xl ${wide ? "max-w-4xl" : "max-w-md"}`}
         >
           <button
             type="button"

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Bookmark, Check, Minus, Plus, Star } from "lucide-react";
 import type { ReviewPageData } from "../../lib/types";
+import Avatar from "../ui/avatar";
 
 function ExtraSection({ section }: { section: { id: string; label: string; html: string } }) {
   return (
@@ -60,16 +61,12 @@ export function ReviewPage({ data }: { data: ReviewPageData }) {
             <span className="text-subtle">/ 5</span>
           </span>
           <span className="flex items-center gap-3 text-xs text-subtle">
-            <span className="grid size-9 place-items-center rounded-full bg-primary font-semibold text-cream">
-              {data.author.initials}
-            </span>
+            <Avatar initials={data.author.initials} photo={data.author.photo} />
             Written by {data.author.name}
             <span className="block">{data.author.role}</span>
           </span>
           <span className="flex items-center gap-3 text-xs">
-            <span className="grid size-9 place-items-center rounded-full border border-primary text-primary">
-              {data.reviewer.initials}
-            </span>
+            <Avatar variant="outline" initials={data.reviewer.initials} photo={data.reviewer.photo} />
             {data.reviewer.label}
             <span className="text-subtle">{data.reviewer.team}</span>
           </span>

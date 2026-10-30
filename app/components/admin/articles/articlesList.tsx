@@ -23,7 +23,15 @@ const KIND_LABEL: Record<ArticleKind, string> = {
 const fmt = (ms: number) =>
   new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-export default function ArticlesList() {
+export default function ArticlesList({
+  initialKind = "all",
+  title = "Articles",
+  description = "Guides, reviews and best-of pages. Newest edits first.",
+}: {
+  initialKind?: string;
+  title?: string;
+  description?: string;
+}) {
   const router = useRouter();
   const toast = useToast();
   const { user, profile } = useAuth();
@@ -34,7 +42,7 @@ export default function ArticlesList() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
-  const [kind, setKind] = useState("all");
+  const [kind, setKind] = useState(initialKind);
   const [cat, setCat] = useState("all");
   const [target, setTarget] = useState<ArticleDoc | null>(null);
   const [busy, setBusy] = useState(false);
@@ -85,33 +93,35 @@ export default function ArticlesList() {
   }
 
   const selectClass = `${inputClass} sm:w-auto`;
+  const primary = "inline-flex items-center gap-2 bg-ink px-5 py-3 text-xs font-semibold tracking-widest text-cream uppercase";
+  const outline = "inline-flex items-center gap-2 border border-ink px-5 py-3 text-xs font-semibold tracking-widest uppercase";
 
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader
-        title="Articles"
-        description="Guides, reviews and best-of pages. Newest edits first."
+        title={title}
+        description={description}
         actions={
-        <>
-            <Link
-            href="/admin/articles/new?kind=guide"
-            className="inline-flex items-center gap-2 bg-ink px-5 py-3 text-xs font-semibold tracking-widest text-cream uppercase"
-            >
-            <Plus className="size-4" /> New guide
-            </Link>
-            <Link
-            href="/admin/articles/new?kind=review"
-            className="inline-flex items-center gap-2 border border-ink px-5 py-3 text-xs font-semibold tracking-widest uppercase"
-            >
-            <Plus className="size-4" /> New review
-            </Link>
-            <Link
-            href="/admin/articles/new?kind=roundup"
-            className="inline-flex items-center gap-2 border border-ink px-5 py-3 text-xs font-semibold tracking-widest uppercase"
-            >
-            <Plus className="size-4" /> New best-of
-            </Link>
-        </>
+          <>
+            {(initialKind === "all" || initialKind === "guide") && (
+              <Link href="/admin/articles/new?kind=guide" className={primary}>
+                <Plus className="size-4" /> New guide
+              </Link>
+            )}
+            {(initialKind === "all" || initialKind === "review") && (
+              <Link
+                href="/admin/articles/new?kind=review"
+                className={initialKind === "review" ? primary : outline}
+              >
+                <Plus className="size-4" /> New review
+              </Link>
+            )}
+            {(initialKind === "all" || initialKind === "roundup") && (
+              <Link href="/admin/articles/new?kind=roundup" className={outline}>
+                <Plus className="size-4" /> New best-of
+              </Link>
+            )}
+          </>
         }
       />
 
@@ -129,12 +139,14 @@ export default function ArticlesList() {
           <option value="published">Published</option>
           <option value="archived">Archived</option>
         </select>
-        <select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Type" className={selectClass}>
-          <option value="all">All types</option>
-          <option value="guide">Guides</option>
-          <option value="review">Reviews</option>
-          <option value="roundup">Best-of</option>
-        </select>
+        {initialKind === "all" && (
+          <select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Type" className={selectClass}>
+            <option value="all">All types</option>
+            <option value="guide">Guides</option>
+            <option value="review">Reviews</option>
+            <option value="roundup">Best-of</option>
+          </select>
+        )}
         <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category" className={selectClass}>
           <option value="all">All categories</option>
           {categorySlugs.map((s) => (

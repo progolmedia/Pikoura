@@ -1,5 +1,12 @@
 import { sanitizeHtml } from "./sanitize";
-import type { Crumb, ReviewPageData, RoundupPageData, RoundupPick } from "../types";
+import type {
+  Crumb,
+  PageAuthor,
+  PageReviewer,
+  ReviewPageData,
+  RoundupPageData,
+  RoundupPick,
+} from "../types";
 
 export interface TidyContext {
   href: string;
@@ -36,6 +43,27 @@ function crumbs(ctx: TidyContext, last: string): Crumb[] {
   ];
 }
 
+function tidyAuthor(a: PageAuthor): PageAuthor {
+  return {
+    name: a.name.trim(),
+    role: a.role.trim(),
+    initials: initialsOf(a.name),
+    photo: a.photo || undefined,
+    slug: a.slug || undefined,
+  };
+}
+
+function tidyReviewer(r: PageReviewer): PageReviewer {
+  return {
+    label: r.label.trim(),
+    team: r.team.trim(),
+    // a saved person keeps their own initials, a team uses the label
+    initials: r.slug ? r.initials : initialsOf(r.label),
+    photo: r.photo || undefined,
+    slug: r.slug || undefined,
+  };
+}
+
 export function tidyReview(p: ReviewPageData, ctx: TidyContext): ReviewPageData {
   const medical = p.medicalNote?.trim();
   return {
@@ -46,16 +74,8 @@ export function tidyReview(p: ReviewPageData, ctx: TidyContext): ReviewPageData 
     titleItalic: p.titleItalic.trim(),
     dek: p.dek.trim(),
     score: String(Number(p.score)),
-    author: {
-      name: p.author.name.trim(),
-      role: p.author.role.trim(),
-      initials: initialsOf(p.author.name),
-    },
-    reviewer: {
-      label: p.reviewer.label.trim(),
-      team: p.reviewer.team.trim(),
-      initials: initialsOf(p.reviewer.label),
-    },
+    author: tidyAuthor(p.author),
+    reviewer: tidyReviewer(p.reviewer),
     verdictTitle: p.verdictTitle.trim(),
     verdict: p.verdict.trim(),
     verdictPoints: trimList(p.verdictPoints),
@@ -115,16 +135,8 @@ export function tidyRoundup(p: RoundupPageData, ctx: TidyContext): RoundupPageDa
     title: p.title.trim(),
     titleItalic: p.titleItalic.trim(),
     dek: p.dek.trim(),
-    author: {
-      name: p.author.name.trim(),
-      role: p.author.role.trim(),
-      initials: initialsOf(p.author.name),
-    },
-    reviewer: {
-      label: p.reviewer.label.trim(),
-      team: p.reviewer.team.trim(),
-      initials: initialsOf(p.reviewer.label),
-    },
+    author: tidyAuthor(p.author),
+    reviewer: tidyReviewer(p.reviewer),
     evaluated: p.evaluated.trim(),
     picks,
   };

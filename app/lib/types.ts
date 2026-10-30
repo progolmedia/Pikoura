@@ -89,8 +89,8 @@ export type ReviewPageData = {
   titleItalic: string;
   dek: string;
   score: string;
-  author: { initials: string; name: string; role: string };
-  reviewer: { initials: string; label: string; team: string };
+  author: PageAuthor;
+  reviewer: PageReviewer;
   verdictTitle: string;
   verdict: string;
   verdictPoints: string[];
@@ -138,8 +138,8 @@ export type RoundupPageData = {
   title: string;
   titleItalic: string;
   dek: string;
-  author: { initials: string; name: string; role: string };
-  reviewer: { initials: string; label: string; team: string };
+  author: PageAuthor;
+  reviewer: PageReviewer;
   evaluated: string;
   picks: RoundupPick[];
 };
@@ -336,4 +336,32 @@ export interface SubscriberDoc {
   email: string;
   createdAt: number;
   source?: string;
+}
+
+export interface PageAuthor {
+  initials: string;
+  name: string;
+  role: string;
+  photo?: string;
+  slug?: string;
+}
+
+export interface PageReviewer {
+  initials: string;
+  label: string;
+  team: string;
+  photo?: string;
+  slug?: string;
+}
+
+export interface AuthorDoc {
+  slug: string;
+  name: string;
+  role: string;
+  credentials?: string;
+  bio?: string;
+  photo?: string;
+  isReviewer: boolean;
+  createdAt: number;
+  updatedAt: number;
 }

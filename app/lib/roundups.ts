@@ -1,3 +1,5 @@
+import { PageAuthor, PageReviewer } from "./types";
+
 export type Crumb = { label: string; href: string };
 
 export type RoundupPick = {
@@ -27,8 +29,8 @@ export type RoundupPageData = {
   title: string;
   titleItalic: string;
   dek: string;
-  author: { initials: string; name: string; role: string };
-  reviewer: { initials: string; label: string; team: string };
+  author: PageAuthor;
+  reviewer: PageReviewer;
   evaluated: string;
   picks: RoundupPick[];
 };

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check, Star } from "lucide-react";
 import type { RoundupPageData, RoundupPick } from "../../lib/types";
+import Avatar from "../ui/avatar";
 
 function Stars({ score }: { score: string }) {
   return (
@@ -105,18 +106,14 @@ export function RoundupPage({ data }: { data: RoundupPageData }) {
 
         <div className="mt-8 flex flex-wrap items-center gap-6 border-y border-line py-4 text-sm">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-full bg-primary text-xs font-semibold text-cream">
-              {data.author.initials}
-            </span>
+            <Avatar className="size-10 text-xs" initials={data.author.initials} photo={data.author.photo} />
             <span>
               <span className="block text-xs text-subtle">Written by {data.author.name}</span>
               <span className="block text-xs text-subtle">{data.author.role}</span>
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-full border border-primary text-xs text-primary">
-              {data.reviewer.initials}
-            </span>
+            <Avatar variant="outline" className="size-10 text-xs" initials={data.reviewer.initials} photo={data.reviewer.photo} />
             <span>
               <span className="block text-xs">{data.reviewer.label}</span>
               <span className="block text-xs text-subtle">{data.reviewer.team}</span>

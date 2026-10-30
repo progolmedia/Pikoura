@@ -1,3 +1,5 @@
+import { PageAuthor, PageReviewer } from "./types";
+
 export type Crumb = { label: string; href: string };
 
 export type ReviewSection = {
@@ -14,8 +16,8 @@ export type ReviewPageData = {
   titleItalic: string;
   dek: string;
   score: string;
-  author: { initials: string; name: string; role: string };
-  reviewer: { initials: string; label: string; team: string };
+  author: PageAuthor;
+  reviewer: PageReviewer;
   verdictTitle: string;
   verdict: string;
   verdictPoints: string[];

@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Loader2, Upload, X } from "lucide-react";
+import { FolderOpen, Loader2, Upload, X } from "lucide-react";
 import { uploadImage } from "../../../lib/uploadImage";
+import MediaPicker from "../media/mediaPicker";
 import { inputClass } from "./field";
 
 interface Props {
@@ -14,6 +15,7 @@ export default function ImageField({ value, onChange }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [picking, setPicking] = useState(false);
 
   async function onFile(file: File | undefined) {
     if (!file) return;
@@ -30,6 +32,9 @@ export default function ImageField({ value, onChange }: Props) {
       if (input.current) input.current.value = "";
     }
   }
+
+  const btn =
+    "inline-flex shrink-0 items-center gap-2 border border-ink px-4 text-[11px] font-semibold tracking-widest uppercase disabled:opacity-60";
 
   return (
     <div>
@@ -48,21 +53,20 @@ export default function ImageField({ value, onChange }: Props) {
         </div>
       )}
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <input
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="Image address, or upload a file →"
-          className={inputClass}
+          placeholder="Image address, or upload / choose a file →"
+          className={`${inputClass} min-w-0 flex-1 basis-48`}
         />
-        <button
-          type="button"
-          onClick={() => input.current?.click()}
-          disabled={busy}
-          className="inline-flex shrink-0 items-center gap-2 border border-ink px-4 text-[11px] font-semibold tracking-widest uppercase disabled:opacity-60"
-        >
+        <button type="button" onClick={() => input.current?.click()} disabled={busy} className={btn}>
           {busy ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
           Upload
+        </button>
+        <button type="button" onClick={() => setPicking(true)} className={btn}>
+          <FolderOpen className="size-4" />
+          Library
         </button>
       </div>
 
@@ -74,6 +78,17 @@ export default function ImageField({ value, onChange }: Props) {
         onChange={(e) => onFile(e.target.files?.[0])}
       />
       {error && <p className="mt-2 text-xs text-accent-rose">{error}</p>}
+
+      {picking && (
+        <MediaPicker
+          kind="image"
+          onPick={(url) => {
+            onChange(url);
+            setPicking(false);
+          }}
+          onClose={() => setPicking(false)}
+        />
+      )}
     </div>
   );
 }

@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Loader2, Upload } from "lucide-react";
+import { FolderOpen, Loader2, Upload } from "lucide-react";
 import { parseVideo } from "../../../lib/offers/media";
+import MediaPicker from "../media/mediaPicker";
 import { uploadVideo } from "../../../lib/uploadMedia";
 import type { OfferMedia } from "../../../lib/types";
 import Field, { inputClass } from "../ui/field";
@@ -23,6 +24,7 @@ export default function MediaField({ value, onChange }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [picking, setPicking] = useState(false);
   const type = value?.type ?? "none";
 
   function pick(next: (typeof OPTIONS)[number]["id"]) {
@@ -104,6 +106,14 @@ export default function MediaField({ value, onChange }: Props) {
               {busy ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
               Upload
             </button>
+            <button
+              type="button"
+              onClick={() => setPicking(true)}
+              className="inline-flex shrink-0 items-center gap-2 border border-ink px-4 text-[11px] font-semibold tracking-widest uppercase"
+            >
+              <FolderOpen className="size-4" />
+              Library
+            </button>
           </div>
           <input
             ref={input}
@@ -121,7 +131,16 @@ export default function MediaField({ value, onChange }: Props) {
           )}
         </>
       )}
-
+      {picking && (
+        <MediaPicker
+          kind="video"
+          onPick={(src) => {
+            onChange({ type: "video", src });
+            setPicking(false);
+          }}
+          onClose={() => setPicking(false)}
+        />
+      )}
       {error && <p className="text-xs text-accent-rose">{error}</p>}
     </div>
   );
