@@ -3,9 +3,4 @@ export interface TrendingItem {
   href: string;
 }
 
-export const TRENDING: TrendingItem[] = [
-  {
-    text: "Independent reviews and comparisons, updated as our editors publish.",
-    href: "/",
-  },
-];
+export const TRENDING: TrendingItem[] = [];
