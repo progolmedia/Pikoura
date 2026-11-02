@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "./lib/firebase";
 
-// The one address Google should use. Everything below is built from it.
 const SITE_URL = "https://www.pikoura.com";
 
 // rebuilt at most once an hour
