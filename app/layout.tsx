@@ -20,6 +20,8 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.pikoura.com"),
+  alternates: { canonical: "./" },
   title: { default: "Pikoura", template: "%s | Pikoura" },
   description:
     "Independent reviews, comparisons and research to help you choose the products and services worth your time and money.",
