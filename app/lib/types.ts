@@ -150,14 +150,6 @@ export interface NavLink { label: string; href?: string; children?: NavItem[] }
 export interface FooterColumn { title: string; links: NavItem[] }
 export interface TrendingItem { text: string; href: string }
 
-/* ---------- NEW (everything below is from Step 1) ---------- */
-// paste the "new" block from my last message here:
-// Role, ContentStatus, ArticleKind, UserProfile, SeoFields, CategoryDoc,
-// ArticleDoc, MagazineSectionConfig, HomepageConfig, SiteSettings, SiteOffer
-
-// ---- add to ReviewPageData ----
-//   extraSections?: { id: string; label: string; html: string }[];
-
 // ---- new ----
 export type Role = "admin" | "editor" | "author";
 export type ContentStatus = "draft" | "scheduled" | "published" | "archived";
