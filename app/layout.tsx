@@ -28,6 +28,21 @@ export const metadata: Metadata = {
   verification: {
     google: "R2mzbcH3GzzlaIlsN13Nx1hnU18Ve6vF_uTiTra5OjI",
   },
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
+  openGraph: {
+    images: [
+      {
+        url: "/logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Pikoura",
+      },
+    ],
+  },
 };
 
 export const revalidate = 60;
