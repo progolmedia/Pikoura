@@ -29,14 +29,14 @@ export const metadata: Metadata = {
     google: "R2mzbcH3GzzlaIlsN13Nx1hnU18Ve6vF_uTiTra5OjI",
   },
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: "/logo-light.png",
+    shortcut: "/logo-light.png",
+    apple: "/logo-light.png",
   },
   openGraph: {
     images: [
       {
-        url: "/logo.png",
+        url: "/logo-light.png",
         width: 1200,
         height: 630,
         alt: "Pikoura",
