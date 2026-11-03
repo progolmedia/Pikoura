@@ -1,24 +1,52 @@
 import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { GuidePage } from "../../components/guide/guidePage";
+import ListingPage from "../../components/listing/listingPage";
 import { ReviewPage } from "../../components/review/reviewPage";
 import { RoundupPage } from "../../components/roundup/roundupPage";
-import { GuidePage } from "../../components/guide/guidePage";
-import { getPublishedArticle } from "../../lib/firestore";
+import {
+  getCategory,
+  getPublishedArticle,
+  listPublishedByCategory,
+  toCard,
+} from "../../lib/firestore";
 
 export const revalidate = 60;
 
 type Props = { params: Promise<{ category: string; slug: string }> };
 
+const slugOfHref = (href: string) => href.split("/").filter(Boolean).pop() ?? "";
+
 const load = cache(async (category: string, slug: string) => {
   const article = await getPublishedArticle(slug);
-  return article && article.categorySlug === category ? article : null;
+  if (article && article.categorySlug === category) return { type: "article" as const, article };
+
+  // no article has this address, so it may be one of the category's subjects
+  const cat = await getCategory(category);
+  const subject = cat?.visible
+    ? cat.page.subjects.find((s) => slugOfHref(s.href) === slug)
+    : undefined;
+  if (!cat || !subject) return null;
+
+  const articles = (await listPublishedByCategory(category)).filter((a) => a.subjectSlug === slug);
+  return { type: "subject" as const, cat, subject, articles };
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, slug } = await params;
-  const a = await load(category, slug);
-  if (!a) return {};
+  const found = await load(category, slug);
+  if (!found) return {};
+
+  if (found.type === "subject") {
+    return {
+      title: `${found.subject.title} · ${found.cat.title}`,
+      description: found.subject.blurb,
+      robots: found.articles.length === 0 ? { index: false } : undefined,
+    };
+  }
+
+  const a = found.article;
   const og = a.seo?.ogImage ?? a.image;
   return {
     title: a.seo?.title ?? a.title,
@@ -29,9 +57,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const { category, slug } = await params;
-  const article = await load(category, slug);
-  if (!article) notFound();
+  const found = await load(category, slug);
+  if (!found) notFound();
 
+  if (found.type === "subject") {
+    const { cat, subject, articles } = found;
+    return (
+      <ListingPage
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: cat.title, href: `/${cat.slug}` },
+          { label: subject.title, href: subject.href },
+        ]}
+        eyebrow={cat.title}
+        title={subject.title}
+        description={subject.blurb}
+        sections={[{ articles: articles.map(toCard) }]}
+        emptyText="No articles in this subject yet. Check back soon."
+      />
+    );
+  }
+
+  const { article } = found;
   if (article.kind === "review" && article.reviewPage)
     return <ReviewPage data={article.reviewPage} />;
   if (article.kind === "roundup" && article.roundupPage)

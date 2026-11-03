@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { FolderOpen, Loader2, Upload, X } from "lucide-react";
 import { uploadImage } from "../../../lib/uploadImage";
+import { unwrapNextImageUrl } from "../../../lib/imageUrl";
 import MediaPicker from "../media/mediaPicker";
 import { inputClass } from "./field";
 
@@ -56,7 +57,7 @@ export default function ImageField({ value, onChange }: Props) {
       <div className="flex flex-wrap gap-2">
         <input
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => onChange(unwrapNextImageUrl(e.target.value))}
           placeholder="Image address, or upload / choose a file →"
           className={`${inputClass} min-w-0 flex-1 basis-48`}
         />

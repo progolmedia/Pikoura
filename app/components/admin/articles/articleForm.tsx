@@ -114,6 +114,7 @@ export default function ArticleForm({ initial, kind = "guide" }: Props) {
     if (!draft.categorySlug) return setError("Choose a category.");
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
       return setError("The web address must use lowercase letters, numbers and dashes.");
+    if (slug === "all") return setError("The web address “all” is reserved. Choose another.");
     if (!user) return setError("You are signed out. Sign in again.");
 
     if (draft.kind === "review" && draft.reviewPage) {

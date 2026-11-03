@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../ui/siteImage";
 import Link from "next/link";
 import SectionHeading from "../ui/sectionHeading";
 import TextLink from "../ui/textLink";

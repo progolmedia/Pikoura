@@ -16,7 +16,7 @@ import Panel from "../ui/panel";
 import SaveBar from "../ui/saveBar";
 import { useToast } from "../ui/toast";
 
-const RESERVED = ["admin", "login", "api", "_next"];
+const RESERVED = ["admin", "login", "api", "_next", "editors-picks"];
 
 export default function PageForm({ initial }: { initial?: PageDoc }) {
   const isNew = !initial;

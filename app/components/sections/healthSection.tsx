@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../ui/siteImage";
 import { CircleCheck } from "lucide-react";
 import LinkButton from "../ui/linkButton";
 import SectionHeading from "../ui/sectionHeading";

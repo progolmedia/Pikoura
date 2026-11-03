@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryPage } from "../components/category/categoryPage";
 import { StaticPage } from "../components/page/staticPage";
-import { getCategory, getPublishedPage } from "../lib/firestore";
+import { getCategory, getPublishedPage, listPublishedByCategory, toCard } from "../lib/firestore";
 
 export const revalidate = 60;
 
@@ -30,9 +30,15 @@ export default async function Page({ params }: Props) {
   const found = await load(category);
   if (!found) notFound();
 
-  return found.type === "category" ? (
-    <CategoryPage data={found.cat.page} />
-  ) : (
-    <StaticPage page={found.page} />
+  if (found.type === "page") return <StaticPage page={found.page} />;
+
+  const articles = await listPublishedByCategory(category);
+  const counts: Record<string, number> = {};
+  for (const a of articles) {
+    if (a.subjectSlug) counts[a.subjectSlug] = (counts[a.subjectSlug] ?? 0) + 1;
+  }
+
+  return (
+    <CategoryPage data={found.cat.page} latest={articles.slice(0, 6).map(toCard)} counts={counts} />
   );
 }

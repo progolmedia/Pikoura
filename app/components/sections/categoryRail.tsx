@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import Image from "../ui/siteImage";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Category } from "../../lib/types";

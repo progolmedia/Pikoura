@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import Image from "../ui/siteImage";
 import { Check, Search } from "lucide-react";
 import LinkButton from "../ui/linkButton";
 import { DEFAULT_HERO } from "../../lib/homepageDefaults";

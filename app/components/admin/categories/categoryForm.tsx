@@ -22,7 +22,7 @@ import SaveBar from "../ui/saveBar";
 import Toggle from "../ui/toggle";
 import { useToast } from "../ui/toast";
 
-const RESERVED = ["admin", "login", "api", "_next"];
+const RESERVED = ["admin", "login", "api", "_next", "editors-picks"];
 
 interface Props {
   initial?: CategoryDoc;

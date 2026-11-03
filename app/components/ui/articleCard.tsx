@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "./siteImage";
 import Link from "next/link";
 import type { Article } from "../../lib/types";
 
