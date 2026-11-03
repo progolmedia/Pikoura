@@ -1,4 +1,4 @@
-import Image from "../ui/siteImage";
+import Image from "next/image";
 import { unwrapNextImageUrl } from "../../lib/imageUrl";
 
 /** Websites whose pictures Next.js may resize. Anything else is shown as it is. */
