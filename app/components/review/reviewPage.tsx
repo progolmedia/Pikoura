@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Bookmark, Check, Minus, Plus, Star } from "lucide-react";
 import type { ReviewPageData } from "../../lib/types";
+import { usePathname } from "next/navigation";
+import { toggleSaved, useIsSaved } from "../../lib/saved";
 import Avatar from "../ui/avatar";
 
 function ExtraSection({ section }: { section: { id: string; label: string; html: string } }) {
@@ -17,6 +19,9 @@ function ExtraSection({ section }: { section: { id: string; label: string; html:
 
 export function ReviewPage({ data }: { data: ReviewPageData }) {
   const [open, setOpen] = useState(0);
+  const pathname = usePathname();
+  const slug = pathname.split("/").filter(Boolean).pop() ?? "";
+  const saved = useIsSaved(slug);
   const extras = data.extraSections ?? [];
   const middle = extras.filter((s) => s.id !== "sources");
   const last = extras.filter((s) => s.id === "sources");
@@ -70,11 +75,16 @@ export function ReviewPage({ data }: { data: ReviewPageData }) {
             {data.reviewer.label}
             <span className="text-subtle">{data.reviewer.team}</span>
           </span>
-          <button
+            <button
             type="button"
-            className="ml-auto inline-flex items-center gap-2 border border-line px-3 py-2 text-[11px] tracking-widest uppercase"
+            aria-pressed={saved}
+            onClick={() => toggleSaved(slug)}
+            className={`ml-auto inline-flex items-center gap-2 border px-3 py-2 text-[11px] tracking-widest uppercase ${
+              saved ? "border-ink bg-ink text-cream" : "border-line"
+            }`}
           >
-            <Bookmark className="size-3.5" /> Save
+            <Bookmark className={`size-3.5 ${saved ? "fill-current" : ""}`} />
+            {saved ? "Saved" : "Save"}
           </button>
         </div>
 
