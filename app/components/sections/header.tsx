@@ -18,9 +18,10 @@ export default function Header({ links }: { links: NavLink[] }) {
       <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-[14px]">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 lg:h-[62px] lg:px-7">
           <Logo />
+
           <nav
             aria-label="Primary navigation"
-            className="hidden flex-1 items-center justify-center gap-[17px] lg:flex"
+            className="hidden flex-1 items-center justify-end gap-8 pr-3 lg:flex"
           >
             {links.map((link) =>
               link.children ? (
@@ -34,11 +35,11 @@ export default function Header({ links }: { links: NavLink[] }) {
                     type="button"
                     aria-expanded={otherOpen}
                     aria-haspopup="true"
-                    className="relative flex items-center gap-1 py-[22px] text-xs font-semibold text-ink after:absolute after:bottom-4 after:left-0 after:h-px after:w-0 after:bg-ink after:transition-all hover:after:w-full"
+                    className="relative flex items-center gap-1 py-5 text-[15px] font-semibold text-ink after:absolute after:bottom-3.5 after:left-0 after:h-px after:w-0 after:bg-ink after:transition-all hover:after:w-full"
                   >
                     {link.label}
                     <ChevronDown
-                      className={`size-3.5 transition-transform ${otherOpen ? "rotate-180" : ""}`}
+                      className={`size-4 transition-transform ${otherOpen ? "rotate-180" : ""}`}
                       strokeWidth={2}
                     />
                   </button>
@@ -54,7 +55,7 @@ export default function Header({ links }: { links: NavLink[] }) {
                           key={child.href}
                           href={child.href}
                           role="menuitem"
-                          className="block px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink/5"
+                          className="block px-4 py-2.5 text-sm font-semibold text-ink hover:bg-ink/5"
                         >
                           {child.label}
                         </Link>
@@ -66,7 +67,7 @@ export default function Header({ links }: { links: NavLink[] }) {
                 <Link
                   key={link.href}
                   href={link.href!}
-                  className="relative py-[22px] text-xs font-semibold text-ink after:absolute after:bottom-4 after:left-0 after:h-px after:w-0 after:bg-ink after:transition-all hover:after:w-full"
+                  className="relative py-5 text-[15px] font-semibold text-ink after:absolute after:bottom-3.5 after:left-0 after:h-px after:w-0 after:bg-ink after:transition-all hover:after:w-full"
                 >
                   {link.label}
                 </Link>
@@ -92,9 +93,9 @@ export default function Header({ links }: { links: NavLink[] }) {
               className="grid size-11 place-items-center rounded-full transition-colors hover:bg-ink/5 lg:hidden"
             >
               {searchOpen ? (
-                <X className="size-5" strokeWidth={1.5} />
+                <X className="size-6" strokeWidth={1.5} />
               ) : (
-                <Menu className="size-5" strokeWidth={1.5} />
+                <Menu className="size-6" strokeWidth={1.5} />
               )}
             </button>
           </div>
