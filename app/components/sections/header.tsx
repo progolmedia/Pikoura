@@ -18,7 +18,6 @@ export default function Header({ links }: { links: NavLink[] }) {
       <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-[14px]">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 lg:h-[62px] lg:px-7">
           <Logo />
-
           <nav
             aria-label="Primary navigation"
             className="hidden flex-1 items-center justify-center gap-[17px] lg:flex"
