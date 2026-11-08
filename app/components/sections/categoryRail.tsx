@@ -5,6 +5,7 @@ import Image from "../ui/siteImage";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Category } from "../../lib/types";
+import { SHOW_NUMBERS } from "../../lib/display";
 
 export default function CategoryRail({ categories }: { categories: Category[] }) {
   const scroller = useRef<HTMLDivElement>(null);
@@ -39,7 +40,7 @@ export default function CategoryRail({ categories }: { categories: Category[] })
     <section className="mx-auto max-w-[1099px] px-3.5 pt-10 pb-16 lg:px-5 lg:pt-[60px] lg:pb-20">
       <div className="flex items-start justify-between border-b border-ink pb-[15px] text-[10px] font-bold uppercase leading-[15px] tracking-[1.4px] text-ink">
         <h2>Explore by category</h2>
-        <span>01 — {String(categories.length).padStart(2, "0")}</span>
+        {SHOW_NUMBERS && <span>01 — {String(categories.length).padStart(2, "0")}</span>}
       </div>
 
       <div
@@ -53,9 +54,11 @@ export default function CategoryRail({ categories }: { categories: Category[] })
             href={category.href}
             className="group relative flex w-[78vw] shrink-0 snap-start flex-col border-r border-b border-line px-4 pt-6 pb-12 lg:w-auto lg:min-h-[284px] lg:border-b-0 lg:pb-5"
           >
-            <span className="font-serif text-[11px] font-medium text-subtle">
-              {String(index + 1).padStart(2, "0")}
-            </span>
+            {SHOW_NUMBERS && (
+              <span className="font-serif text-[11px] font-medium text-subtle">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            )}
 
             <div className="relative mt-4 h-[150px] overflow-hidden bg-panel lg:mt-7 lg:h-[110px]">
               {category.image && (

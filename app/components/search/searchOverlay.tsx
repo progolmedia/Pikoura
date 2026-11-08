@@ -7,6 +7,7 @@ import { ArrowRight, Search, X } from "lucide-react";
 import Logo from "../ui/logo";
 import { getSearchIndex, type SearchItem } from "../../lib/firestore";
 import type { NavItem } from "../../lib/types";
+import { SHOW_NUMBERS } from "../../lib/display";
 
 const FILTERS = [
   { id: "all", label: "All" },
@@ -109,7 +110,7 @@ export default function SearchOverlay({ exploreLinks, onClose }: Props) {
                 className="flex items-baseline justify-between border-b border-line py-4"
               >
                 <span className="font-serif text-3xl">{item.label}</span>
-                <span className="text-xs text-subtle">0{i + 1}</span>
+                {SHOW_NUMBERS && <span className="text-xs text-subtle">0{i + 1}</span>}
               </Link>
             </li>
           ))}
@@ -168,7 +169,7 @@ export default function SearchOverlay({ exploreLinks, onClose }: Props) {
                   className="flex items-baseline justify-between border-b border-line py-5"
                 >
                   <span className="font-serif text-3xl">{item.label}</span>
-                  <span className="text-xs text-subtle">0{i + 1}</span>
+                  {SHOW_NUMBERS && <span className="text-xs text-subtle">0{i + 1}</span>}
                 </Link>
               </li>
             ))}

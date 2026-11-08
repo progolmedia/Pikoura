@@ -4,6 +4,7 @@ import SectionHeading from "../ui/sectionHeading";
 import TextLink from "../ui/textLink";
 import { ACCENT_TEXT, type Accent } from "../../lib/accents";
 import type { Article, MagazineSectionData } from "../../lib/types";
+import { SHOW_NUMBERS } from "@/app/lib/display";
 
 interface SideArticleProps {
   article: Article;
@@ -15,12 +16,14 @@ interface SideArticleProps {
 function SideArticle({ article, number, accent }: SideArticleProps) {
   return (
     <article className="relative border-b border-line pb-[27px] pt-[26px]">
-      <span
-        className="absolute right-0 top-[26px] font-serif text-xs font-medium text-subtle"
-        aria-hidden
-      >
-        {number}
-      </span>
+      {SHOW_NUMBERS && (
+        <span
+          className="absolute right-0 top-[26px] font-serif text-xs font-medium text-subtle"
+          aria-hidden
+        >
+          {number}
+        </span>
+      )}
       <p
         className={`h-6 pt-[6.5px] text-[10px] font-bold uppercase leading-[15px] tracking-[1.5px] ${ACCENT_TEXT[accent]}`}
       >

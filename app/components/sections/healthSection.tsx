@@ -4,6 +4,7 @@ import LinkButton from "../ui/linkButton";
 import SectionHeading from "../ui/sectionHeading";
 import TextLink from "../ui/textLink";
 import type { Article } from "../../lib/types";
+import { SHOW_NUMBERS } from "../../lib/display";
 
 export default function HealthSection({ articles }: { articles: Article[] }) {
   const [featured, ...rest] = articles;
@@ -24,14 +25,16 @@ export default function HealthSection({ articles }: { articles: Article[] }) {
         <div className="grid gap-10 pt-[38px] lg:grid-cols-[541fr_471fr] lg:gap-[46px]">
           {/* Featured article: the card overlaps the bottom of the photo */}
           <article className="relative self-start">
-            <span
-              className="absolute left-0 top-1 hidden font-serif text-[13px] font-medium text-ink lg:block"
-              aria-hidden
-            >
-              01
-            </span>
+            {SHOW_NUMBERS && (
+              <span
+                className="absolute left-0 top-1 hidden font-serif text-[13px] font-medium text-ink lg:block"
+                aria-hidden
+              >
+                01
+              </span>
+            )}
 
-            <div className="relative h-[300px] overflow-hidden bg-panel lg:ml-12 lg:h-[390px]">
+            <div className={`relative h-[300px] overflow-hidden bg-panel lg:h-[390px] ${SHOW_NUMBERS ? "lg:ml-12" : ""}`}>
               {featured.image && (
                 <Image
                   src={featured.image}
@@ -43,7 +46,7 @@ export default function HealthSection({ articles }: { articles: Article[] }) {
               )}
             </div>
 
-            <div className="relative -mt-16 mr-5 bg-surface px-[31px] py-[27px] lg:-mt-20 lg:ml-12 lg:mr-[30px]">
+            <div className={`relative -mt-16 mr-5 bg-surface px-[31px] py-[27px] lg:-mt-20 lg:mr-[30px] ${SHOW_NUMBERS ? "lg:ml-12" : ""}`}>
               <p className="h-6 pt-[6.5px] text-[10px] font-bold uppercase leading-[15px] tracking-[1.5px] text-ink">
                 {featured.category}
               </p>
@@ -83,11 +86,17 @@ export default function HealthSection({ articles }: { articles: Article[] }) {
             {rest.map((article, index) => (
               <li
                 key={article.href}
-                className="grid grid-cols-[24px_96px_1fr] gap-3 border-b border-sage-line py-5 lg:grid-cols-[34px_120px_1fr] lg:gap-4"
+                className={`grid gap-3 border-b border-sage-line py-5 lg:gap-4 ${
+                  SHOW_NUMBERS
+                    ? "grid-cols-[24px_96px_1fr] lg:grid-cols-[34px_120px_1fr]"
+                    : "grid-cols-[96px_1fr] lg:grid-cols-[120px_1fr]"
+                }`}
               >
-                <span className="font-serif text-xs font-medium text-ink">
-                  {String(index + 2).padStart(2, "0")}
-                </span>
+                {SHOW_NUMBERS && (
+                  <span className="font-serif text-xs font-medium text-ink">
+                    {String(index + 2).padStart(2, "0")}
+                  </span>
+                )}
 
                 <div className="relative h-[104px] overflow-hidden bg-panel lg:h-[122px]">
                   {article.image && (

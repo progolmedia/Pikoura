@@ -4,6 +4,7 @@ import type { Article, CategoryPageData } from "../../lib/types";
 import HowWeReview from "../sections/howWeReview";
 import ArticleTile from "../ui/articleTile";
 import SiteImage from "../ui/siteImage";
+import { SHOW_NUMBERS } from "../../lib/display";
 
 const slugOf = (href: string) => href.split("/").filter(Boolean).pop() ?? "";
 
@@ -35,7 +36,7 @@ export function CategoryPage({ data, latest = [], counts = {} }: Props) {
               <p className="mt-6 max-w-md text-sm leading-relaxed text-dark-body">{data.lede}</p>
             </div>
             <div className="border-t border-dark-line pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-              <p className="font-serif text-5xl text-mint">01</p>
+              {SHOW_NUMBERS && <p className="font-serif text-5xl text-mint">01</p>}
               <ul className="mt-6 space-y-3 text-sm text-dark-body">
                 <li>Evidence-led guidance</li>
                 <li>Expert review where appropriate</li>
@@ -71,14 +72,14 @@ export function CategoryPage({ data, latest = [], counts = {} }: Props) {
                 </Link>
               </div>
 
-              <ul className="mt-8 grid border border-line sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-8 grid border border-line sm:grid-cols-3 lg:grid-cols-4">
                 {data.subjects.map((subject) => {
                   const n = counts[slugOf(subject.href)] ?? 0;
                   return (
                     <li key={subject.href} className="border-b border-line sm:border-r">
                       <Link href={subject.href} className="block p-6">
-                        <p className="text-xs text-primary">{subject.n}</p>
-                        <h3 className="mt-6 font-serif text-2xl">{subject.title}</h3>
+                        {SHOW_NUMBERS && <p className="text-xs text-primary">{subject.n}</p>}
+                        <h3 className="mt-0 font-serif text-2xl">{subject.title}</h3>
                         <p className="mt-2 min-h-10 text-sm text-subtle">{subject.blurb}</p>
                         {n > 0 && (
                           <p className="mt-2 text-xs text-primary">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import LinkButton from "../ui/linkButton";
+import { SHOW_NUMBERS } from "../../lib/display";
 
 const STEPS = [
   { title: "Research", text: "We identify the questions, evidence and details that matter." },
@@ -43,12 +44,16 @@ export default function HowWeReview() {
           <ol className="border-t border-dark-line">
             {STEPS.map((step, i) => (
               <li
-                key={step.title}
-                className="grid grid-cols-[40px_1fr] border-b border-dark-line py-[25px] lg:grid-cols-[50px_1fr]"
+                key={`${step.title}-${i}`}
+                className={`grid border-b border-dark-line py-[25px] ${
+                  SHOW_NUMBERS ? "grid-cols-[40px_1fr] lg:grid-cols-[50px_1fr]" : ""
+                }`}
               >
-                <span className="font-serif text-[13px] font-medium text-mint">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                {SHOW_NUMBERS && (
+                  <span className="font-serif text-[13px] font-medium text-mint">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                )}
                 <div>
                   <h3 className="font-serif text-[27px] font-medium text-cream">
                     {step.title}

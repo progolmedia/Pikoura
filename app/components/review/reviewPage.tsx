@@ -7,6 +7,7 @@ import type { ReviewPageData } from "../../lib/types";
 import { usePathname } from "next/navigation";
 import { toggleSaved, useIsSaved } from "../../lib/saved";
 import Avatar from "../ui/avatar";
+import { SHOW_NUMBERS } from "../../lib/display";
 
 function ExtraSection({ section }: { section: { id: string; label: string; html: string } }) {
   return (
@@ -130,7 +131,9 @@ export function ReviewPage({ data }: { data: ReviewPageData }) {
               {toc.map((section, i) => (
                 <li key={section.id}>
                   <a href={`#${section.id}`} className="text-body hover:text-ink">
-                    <span className="mr-2 text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
+                    {SHOW_NUMBERS && (
+                      <span className="mr-2 text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
+                    )}
                     {section.label}
                   </a>
                 </li>

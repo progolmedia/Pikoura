@@ -1,5 +1,6 @@
 import LinkButton from "../ui/linkButton";
 import { ACCENT_TEXT, type Accent } from "../../lib/accents";
+import { SHOW_NUMBERS } from "../../lib/display";
 
 interface SectionHeadingProps {
   /** Small uppercase label above the title, e.g. "What matters now" */
@@ -37,7 +38,7 @@ export default function SectionHeading({
 
       {href && (
         <div className="flex shrink-0 items-center gap-7">
-          {index && (
+          {SHOW_NUMBERS && index && (
             <span className="hidden font-serif text-sm font-medium text-subtle lg:block">
               {index}
             </span>
