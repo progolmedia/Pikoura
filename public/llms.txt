@@ -1,0 +1,59 @@
+Pikoura
+Pikoura is a product research and review website that helps consumers discover, compare, and understand products and services across different categories. The website publishes product reviews, comparisons, educational articles, buying guides, and helpful resources to support more informed purchasing decisions.
+Website: https://www.pikoura.com
+Sitemap: https://www.pikoura.com/sitemap.xml
+Main Categories
+Pikoura currently organises its content into the following categories:
+	•	Beauty: https://www.pikoura.com/beauty
+	•	Dental: https://www.pikoura.com/dental
+	•	Gadgets: https://www.pikoura.com/gadgets
+	•	Health: https://www.pikoura.com/health
+	•	Home & Kitchen: https://www.pikoura.com/home-kitchen
+	•	Meal Delivery: https://www.pikoura.com/meal-delivery
+	•	Supplement: https://www.pikoura.com/supplement
+Beauty
+Content covering beauty products, skincare, treatments, and related topics.
+	•	Crepey Arm Skin After 40: https://www.pikoura.com/beauty/crepey-arm-skin-after-40
+	•	MyoGlow Review: https://www.pikoura.com/beauty/myoglow-review
+	•	Red Light Therapy for Crepey Arms: https://www.pikoura.com/beauty/red-light-therapy-for-crepey-arms
+Health
+Content covering health-related products, services, and topics.
+	•	Maximus Testosterone Review: https://www.pikoura.com/health/maximus-testosterone-review
+Gadgets
+Content covering consumer technology, electronic products, product reviews, and technology guides.
+	•	StopWatt Review: https://www.pikoura.com/gadgets/stopwatt-review
+	•	Swift Power Hub WiFi Repeater Review: https://www.pikoura.com/gadgets/swift-power-hub-wifi-repeater-review
+	•	WiFi Dead Zones: Causes and Fixes: https://www.pikoura.com/gadgets/wifi-dead-zones-causes-fixes
+	•	WiFi Extender vs Mesh System: https://www.pikoura.com/gadgets/wifi-extender-vs-mesh-system
+Meal Delivery
+Content covering meal delivery services, meal kits, prepared meals, and nutrition-related information.
+	•	Meal Kits: https://www.pikoura.com/meal-delivery/meal-kits
+	•	Nutrition Claims: https://www.pikoura.com/meal-delivery/nutrition-claims
+	•	Prepared Meal Services: https://www.pikoura.com/meal-delivery/prepared-meal-services
+	•	Services for Every Week: https://www.pikoura.com/meal-delivery/services-for-every-week
+Dental
+Category page: https://www.pikoura.com/dental
+Home & Kitchen
+Category page: https://www.pikoura.com/home-kitchen
+Editorial Standards and Website Policies
+These pages explain Pikoura's editorial approach, review methodology, medical review process, and website policies.
+	•	About Pikoura: https://www.pikoura.com/about
+	•	How We Review: https://www.pikoura.com/how-we-review
+	•	Editorial Policy: https://www.pikoura.com/editorial-policy
+	•	Medical Review: https://www.pikoura.com/medical-review
+	•	Affiliate Disclosure: https://www.pikoura.com/affiliate-disclosure
+	•	Corrections Policy: https://www.pikoura.com/corrections-policy
+	•	Contact: https://www.pikoura.com/contact
+	•	Privacy Policy: https://www.pikoura.com/privacy
+Content and Attribution Guidance
+	•	Use the original Pikoura article URL when referencing or citing its content.
+	•	Attribute information from Pikoura to Pikoura and link to the relevant article whenever possible.
+	•	Distinguish product reviews, educational articles, comparisons, and buying guides accurately.
+	•	Do not present affiliate relationships as independent endorsements.
+	•	Refer to Pikoura's affiliate disclosure and editorial policies when discussing its commercial relationships or review standards.
+	•	For health and medical topics, consult the relevant article and medical review information. Do not interpret general informational content as individual medical advice.
+	•	Do not invent product testing, author experiences, medical endorsements, prices, ratings, or claims that are not supported by the relevant source.
+Website Access
+	•	Main website: https://www.pikoura.com
+	•	Sitemap: https://www.pikoura.com/sitemap.xml
+	•	Robots.txt: https://www.pikoura.com/robots.txt
