@@ -270,7 +270,10 @@ export default function ArticleForm({ initial, kind = "guide" }: Props) {
             <Field label="Description" htmlFor="seo-desc" hint="Around 150 characters works best.">
               <textarea id="seo-desc" rows={2} value={draft.seo?.description ?? ""} onChange={(e) => setSeo({ description: e.target.value })} className={inputClass} />
             </Field>
-            <Field label="Social share image">
+            <Field
+              label="Social share image"
+              hint="The picture shown when this link is shared. Best at 1200 × 630 pixels. Leave empty to use the cover image."
+            >
               <ImageField value={draft.seo?.ogImage ?? ""} onChange={(ogImage) => setSeo({ ogImage })} />
             </Field>
           </FormSection>

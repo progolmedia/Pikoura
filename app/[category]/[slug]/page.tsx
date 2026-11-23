@@ -5,6 +5,7 @@ import { GuidePage } from "../../components/guide/guidePage";
 import ListingPage from "../../components/listing/listingPage";
 import { ReviewPage } from "../../components/review/reviewPage";
 import { RoundupPage } from "../../components/roundup/roundupPage";
+import { shareMetadata } from "../../lib/seo";
 import {
   getCategory,
   getPublishedArticle,
@@ -40,19 +41,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (found.type === "subject") {
     return {
-      title: `${found.subject.title} · ${found.cat.title}`,
-      description: found.subject.blurb,
+      ...shareMetadata({
+        title: `${found.subject.title} · ${found.cat.title}`,
+        description: found.subject.blurb,
+        path: `/${category}/${slug}`,
+        image: found.cat.image || found.cat.page.feature.image,
+      }),
       robots: found.articles.length === 0 ? { index: false } : undefined,
     };
   }
 
   const a = found.article;
-  const og = a.seo?.ogImage ?? a.image;
-  return {
-    title: a.seo?.title ?? a.title,
-    description: a.seo?.description ?? a.excerpt,
-    openGraph: og ? { images: [og] } : undefined,
-  };
+  return shareMetadata({
+    title: a.seo?.title || a.title,
+    description: a.seo?.description || a.excerpt,
+    path: `/${a.categorySlug}/${a.slug}`,
+    image: a.seo?.ogImage || a.image,
+    type: "article",
+    publishedTime: a.publishedAt ? new Date(a.publishedAt).toISOString() : undefined,
+    modifiedTime: new Date(a.updatedAt).toISOString(),
+  });
 }
 
 export default async function Page({ params }: Props) {

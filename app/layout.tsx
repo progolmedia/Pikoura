@@ -3,6 +3,7 @@ import { DM_Sans, Newsreader } from "next/font/google";
 import SiteFrame from "./components/layout/siteFrame";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { getActiveOffers, getSiteSettings, listCategories } from "./lib/firestore";
+import { SITE_NAME, SITE_URL, shareImage } from "./lib/seo";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -19,30 +20,21 @@ const newsreader = Newsreader({
   display: "swap",
 });
 
+const DESCRIPTION = "Independent reviews, comparisons and research to help you choose the products and services worth your time and money.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.pikoura.com"),
+  metadataBase: new URL(SITE_URL),
   alternates: { canonical: "./" },
-  title: { default: "Pikoura", template: "%s | Pikoura" },
-  description:
-    "Independent reviews, comparisons and research to help you choose the products and services worth your time and money.",
-  verification: {
-    google: "R2mzbcH3GzzlaIlsN13Nx1hnU18Ve6vF_uTiTra5OjI",
-  },
-  icons: {
-    icon: "/logo-light.png",
-    shortcut: "/logo-light.png",
-    apple: "/logo-light.png",
-  },
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  description: DESCRIPTION,
   openGraph: {
-    images: [
-      {
-        url: "/logo-light.png",
-        width: 1200,
-        height: 630,
-        alt: "Pikoura",
-      },
-    ],
+    type: "website",
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: DESCRIPTION,
+    images: [{ url: shareImage(), alt: SITE_NAME }],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const revalidate = 60;
