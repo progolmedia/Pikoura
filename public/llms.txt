@@ -1,8 +1,12 @@
-Pikoura
+#Pikoura
+
 Pikoura is a product research and review website that helps consumers discover, compare, and understand products and services across different categories. The website publishes product reviews, comparisons, educational articles, buying guides, and helpful resources to support more informed purchasing decisions.
+
 Website: https://www.pikoura.com
+
 Sitemap: https://www.pikoura.com/sitemap.xml
-Main Categories
+
+##Main Categories
 Pikoura currently organises its content into the following categories:
 	•	Beauty: https://www.pikoura.com/beauty
 	•	Dental: https://www.pikoura.com/dental
