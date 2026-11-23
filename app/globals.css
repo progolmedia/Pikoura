@@ -96,4 +96,14 @@
   .rich-text .selectedCell { background: var(--color-sage); }
   .rich-text mark { padding: 0 0.15em; }
   .rich-text img.ProseMirror-selectednode { outline: 2px solid var(--color-primary); }
+  .rich-text .cta-card { @apply my-8 grid overflow-hidden border border-line bg-surface; }
+  .rich-text .cta-card--image { @apply sm:grid-cols-[13rem_1fr]; }
+  .rich-text .cta-card__media { @apply relative h-48 bg-panel sm:h-auto sm:min-h-48; }
+  .rich-text .cta-card__media img { @apply absolute inset-0 size-full object-cover; }
+  .rich-text .cta-card__body { @apply flex flex-col items-start justify-center gap-2 p-6; }
+  .rich-text .cta-card__title { @apply font-serif text-2xl leading-tight text-ink; }
+  .rich-text .cta-card__text { @apply text-sm leading-relaxed text-body; }
+  .rich-text a.cta-card__button { @apply mt-2 inline-block bg-ink px-5 py-3 text-[11px] font-bold tracking-[0.88px] text-cream uppercase no-underline; }
+  .rich-text .cta-card.ProseMirror-selectednode { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .ProseMirror .cta-card a { pointer-events: none; }
 }

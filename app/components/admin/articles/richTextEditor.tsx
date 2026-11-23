@@ -9,6 +9,7 @@ import TextAlign from "@tiptap/extension-text-align";
 import Image from "@tiptap/extension-image";
 import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table";
 import EditorToolbar from "./editorToolbar";
+import { CtaCard } from "./ctaCard";
 
 interface Props {
   /** Only the first value is used. After that the editor owns the content. */
@@ -40,6 +41,7 @@ export default function RichTextEditor({ value, onChange, disabled }: Props) {
       TableRow,
       TableHeader,
       TableCell,
+      CtaCard
     ],
     content: value,
     editorProps: {

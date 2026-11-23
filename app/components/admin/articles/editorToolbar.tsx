@@ -28,8 +28,11 @@ import {
   Underline,
   Undo2,
   Unlink,
+  MousePointerClick
 } from "lucide-react";
 import { uploadImage } from "../../../lib/uploadImage";
+import CtaDialog from "./ctaDialog";
+import type { CtaAttrs } from "./ctaCard";
 
 interface BtnProps {
   label: string;
@@ -77,6 +80,9 @@ export default function EditorToolbar({ editor }: { editor: Editor }) {
   const fileInput = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const chain = () => editor.chain().focus();
+  const [ctaOpen, setCtaOpen] = useState(false);
+  const [ctaEditing, setCtaEditing] = useState(false);
+  const [ctaInitial, setCtaInitial] = useState<Partial<CtaAttrs> | undefined>();
 
   function setLink() {
     const previous = editor.getAttributes("link").href as string | undefined;
@@ -112,6 +118,22 @@ export default function EditorToolbar({ editor }: { editor: Editor }) {
 
   const textColor = (editor.getAttributes("textStyle").color as string | undefined) ?? "#151a19";
   const markColor = (editor.getAttributes("highlight").color as string | undefined) ?? "#fff3a3";
+
+  function openCta() {
+    const editing = editor.isActive("ctaCard");
+    setCtaEditing(editing);
+    setCtaInitial(editing ? (editor.getAttributes("ctaCard") as CtaAttrs) : undefined);
+    setCtaOpen(true);
+  }
+
+  function saveCta(attrs: CtaAttrs) {
+    if (ctaEditing) {
+      chain().updateAttributes("ctaCard", attrs).run();
+    } else {
+      chain().insertContent([{ type: "ctaCard", attrs }, { type: "paragraph" }]).run();
+    }
+    setCtaOpen(false);
+  }
 
   return (
     <div className="sticky top-16 z-10 border-b border-line bg-surface">
@@ -215,6 +237,13 @@ export default function EditorToolbar({ editor }: { editor: Editor }) {
         >
           <Table className="size-4" />
         </Btn>
+        <Btn
+          label={editor.isActive("ctaCard") ? "Edit call-to-action card" : "Insert call-to-action card"}
+          onClick={openCta}
+          active={editor.isActive("ctaCard")}
+        >
+          <MousePointerClick className="size-4" />
+        </Btn>
       </div>
 
       {editor.isActive("table") && (
@@ -238,6 +267,14 @@ export default function EditorToolbar({ editor }: { editor: Editor }) {
         hidden
         onChange={(e) => onImage(e.target.files?.[0])}
       />
+      {ctaOpen && (
+        <CtaDialog
+          initial={ctaInitial}
+          editing={ctaEditing}
+          onSave={saveCta}
+          onClose={() => setCtaOpen(false)}
+        />
+      )}
     </div>
   );
 }
