@@ -9,6 +9,7 @@ import {
   Bold,
   Heading2,
   Heading3,
+  Heading4,
   Highlighter,
   ImagePlus,
   Italic,
@@ -130,6 +131,10 @@ export default function EditorToolbar({ editor }: { editor: Editor }) {
         </Btn>
         <Btn label="Subheading" onClick={() => chain().toggleHeading({ level: 3 }).run()} active={editor.isActive("heading", { level: 3 })}>
           <Heading3 className="size-4" />
+        </Btn>
+        <Btn
+          label="Small heading" onClick={() => chain().toggleHeading({ level: 4 }).run()} active={editor.isActive("heading", { level: 4 })}>
+          <Heading4 className="size-4" />
         </Btn>
         <Sep />
         <Btn label="Bold" onClick={() => chain().toggleBold().run()} active={editor.isActive("bold")}>

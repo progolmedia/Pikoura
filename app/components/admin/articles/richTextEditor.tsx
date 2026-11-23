@@ -24,7 +24,7 @@ export default function RichTextEditor({ value, onChange, disabled }: Props) {
     editable: !disabled,
     extensions: [
       StarterKit.configure({
-        heading: { levels: [2, 3] },
+        heading: { levels: [2, 3, 4] },
         link: {
           openOnClick: false,
           autolink: true,
