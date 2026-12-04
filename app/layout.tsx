@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     images: [{ url: shareImage(), alt: SITE_NAME }],
   },
   twitter: { card: "summary_large_image" },
+  verification: { google: "R2mzbcH3GzzlaIlsN13Nx1hnU18Ve6vF_uTiTra5OjI" },
 };
 
 export const revalidate = 60;

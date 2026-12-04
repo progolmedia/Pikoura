@@ -39,3 +39,7 @@ next-env.d.ts
 
 #serviceAccount
 scripts/serviceAccount.json
+# agent / Claude files (never commit)
+.claude/
+AGENTS.md
+CLAUDE.md
