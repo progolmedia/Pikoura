@@ -8,7 +8,7 @@ import HowWeReview from "./components/sections/howWeReview";
 import Newsletter from "./components/sections/newsLetter";
 import type { Metadata } from "next";
 import { getHomepage, getSiteSettings, listCategories } from "./lib/firestore";
-import { SITE_NAME, SITE_URL } from "./lib/seo";
+import { SITE_NAME, SITE_URL, shareMetadata } from "./lib/seo";
 
 export const revalidate = 60;
 
@@ -16,11 +16,12 @@ const HOME_TITLE = `${SITE_NAME}: Independent Product Reviews & Consumer Researc
 const HOME_DESCRIPTION =
   "Pikoura is an independent consumer research and review site. Honest comparisons of health, weight loss, gadgets, beauty, meal delivery, home and kitchen products and services.";
 
+const share = shareMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" });
+
+/** Title, description, share image and logo for the homepage, in Google and in shared links. */
 export const metadata: Metadata = {
+  ...share,
   title: { absolute: HOME_TITLE },
-  description: HOME_DESCRIPTION,
-  alternates: { canonical: "/" },
-  openGraph: { title: HOME_TITLE, description: HOME_DESCRIPTION, url: SITE_URL },
 };
 
 /** This tells Google the site's brand name is "Pikoura", so searching "pikoura" finds it. */
