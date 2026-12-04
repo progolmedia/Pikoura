@@ -41,6 +41,22 @@ export function shareImage(src?: string): string {
   return source;
 }
 
+/** The first sentence or two of some HTML as plain text, about 155 characters, for a meta description. */
+export function textExcerpt(html: string, max = 155): string {
+  const text = html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&#39;|&rsquo;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.\s]+$/, "")}…`;
+}
+
 interface ShareInput {
   title: string;
   description?: string;

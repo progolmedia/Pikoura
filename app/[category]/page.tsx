@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CategoryPage } from "../components/category/categoryPage";
 import { StaticPage } from "../components/page/staticPage";
 import { getCategory, getPublishedPage, listPublishedByCategory, toCard } from "../lib/firestore";
+import { shareMetadata, textExcerpt } from "../lib/seo";
 
 export const revalidate = 60;
 
@@ -20,9 +21,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
   const found = await load(category);
   if (!found) return {};
-  return found.type === "category"
-    ? { title: found.cat.title, description: found.cat.page.lede }
-    : { title: found.page.title, description: found.page.description };
+
+  if (found.type === "category") {
+    const { cat } = found;
+    return shareMetadata({
+      title: cat.title,
+      description: cat.page.lede,
+      path: `/${cat.slug}`,
+      image: cat.image || cat.page.feature?.image,
+    });
+  }
+
+  const { page } = found;
+  return shareMetadata({
+    title: page.title,
+    // a page with no description written uses the start of its own text
+    description: page.description?.trim() || textExcerpt(page.bodyHtml),
+    path: `/${page.slug}`,
+  });
 }
 
 export default async function Page({ params }: Props) {

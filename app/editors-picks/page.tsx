@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import ListingPage from "../components/listing/listingPage";
 import { getHomepageConfig, listPublished, toCard } from "../lib/firestore";
 import type { ArticleDoc } from "../lib/types";
+import { shareMetadata } from "../lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = shareMetadata({
   title: "Editor's picks",
   description: "The stories our editors recommend, and everything else we have published lately.",
-};
+  path: "/editors-picks",
+});
 
 export default async function Page() {
   const [config, all] = await Promise.all([getHomepageConfig(), listPublished()]);

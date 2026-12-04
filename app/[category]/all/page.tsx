@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ListingPage from "../../components/listing/listingPage";
 import { getCategory, listPublishedByCategory, toCard } from "../../lib/firestore";
+import { shareMetadata } from "../../lib/seo";
 
 export const revalidate = 60;
 
@@ -11,10 +12,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
   const cat = await getCategory(category);
   return cat
-    ? {
+    ? shareMetadata({
         title: `All ${cat.title} reviews & guides`,
         description: `Every review, comparison and guide we have published in ${cat.title}.`,
-      }
+        path: `/${cat.slug}/all`,
+        image: cat.image || cat.page.feature?.image,
+      })
     : {};
 }
 
