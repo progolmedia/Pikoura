@@ -3,6 +3,7 @@
 import type { ReviewPageData } from "../../../lib/types";
 import { inputClass } from "../ui/field";
 import FormSection from "../ui/formSection";
+import ImageField from "../ui/imageField";
 import ListEditor from "../ui/listEditor";
 import TextField from "../ui/textField";
 import BylineFields from "./bylineFields";
@@ -20,7 +21,7 @@ export default function ReviewContentEditor({ page, patch, disabled }: Props) {
 
   return (
     <>
-      <FormSection title="Review headline" description="The big heading at the top of the review page.">
+      <FormSection title="Review headline" description="The product name and heading at the top of the review page.">
         <TextField
           label="Headline"
           value={page.title}
@@ -41,6 +42,43 @@ export default function ReviewContentEditor({ page, patch, disabled }: Props) {
           onChange={(score) => up({ score })}
           hint="This also sets the stars on the article's card."
         />
+      </FormSection>
+
+      <FormSection
+        title="Product box"
+        description="The top of the review: pictures on the left; name, price, summary line, highlights and button on the right. The price and button come from the verdict box below."
+      >
+        <div>
+          <p className="mb-1 text-xs font-semibold tracking-wide uppercase">Product pictures</p>
+          <p className="mb-3 text-xs text-subtle">
+            Clean product shots work best. Leave empty to use the pictures already in the review.
+          </p>
+          <ListEditor<string>
+            items={page.productImages ?? []}
+            onChange={(productImages) => up({ productImages })}
+            blank={() => ""}
+            addLabel="Add picture"
+            render={(src, set) => <ImageField value={src} onChange={set} />}
+          />
+        </div>
+        <TextField
+          label="Usual price (crossed out)"
+          narrow
+          value={page.originalPrice ?? ""}
+          onChange={(originalPrice) => up({ originalPrice })}
+          placeholder="$69.99"
+          hint="Optional. Shown crossed out next to “Price from”."
+        />
+        <div>
+          <p className="mb-2 text-xs font-semibold tracking-wide uppercase">Quick highlights</p>
+          <StringList
+            items={page.highlights ?? []}
+            onChange={(highlights) => up({ highlights })}
+            addLabel="Add highlight"
+            placeholder="One bottle provides a 30-day supply"
+          />
+          <p className="mt-2 text-xs text-subtle">Leave empty to use the verdict box highlights.</p>
+        </div>
       </FormSection>
 
       <FormSection title="Byline">

@@ -88,7 +88,7 @@ export default async function Page({ params }: Props) {
 
   const { article } = found;
   if (article.kind === "review" && article.reviewPage)
-    return <ReviewPage data={article.reviewPage} />;
+    return <ReviewPage data={article.reviewPage} image={article.image} imageAlt={article.imageAlt} />;
   if (article.kind === "roundup" && article.roundupPage)
     return <RoundupPage data={article.roundupPage} />;
   return <GuidePage article={article} />;

@@ -96,6 +96,12 @@ export type ReviewPageData = {
   verdictPoints: string[];
   price: string;
   priceNote: string;
+  /** The usual price, shown crossed out next to `price`, e.g. "$69.99". */
+  originalPrice?: string;
+  /** Clean product photos for the gallery at the top. When empty, pictures from the review are used. */
+  productImages?: string[];
+  /** The "Quick highlights" box at the top. When empty, the verdict highlights are used. */
+  highlights?: string[];
   visitHref: string;
   visitLabel: string;
   disclosure: string;

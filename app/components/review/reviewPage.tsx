@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Bookmark, Check, Minus, Plus, Star } from "lucide-react";
+import { ArrowRight, Check, Minus, Plus } from "lucide-react";
 import type { ReviewPageData } from "../../lib/types";
 import { usePathname } from "next/navigation";
 import { toggleSaved, useIsSaved } from "../../lib/saved";
-import Avatar from "../ui/avatar";
 import { SHOW_NUMBERS } from "../../lib/display";
+import { ProductHero, productPhotos } from "./productHero";
 
 function ExtraSection({ section }: { section: { id: string; label: string; html: string } }) {
   return (
@@ -18,7 +18,14 @@ function ExtraSection({ section }: { section: { id: string; label: string; html:
   );
 }
 
-export function ReviewPage({ data }: { data: ReviewPageData }) {
+interface ReviewPageProps {
+  data: ReviewPageData;
+  /** The article's card image, used at the top when the review has no pictures of its own. */
+  image?: string;
+  imageAlt?: string;
+}
+
+export function ReviewPage({ data, image, imageAlt }: ReviewPageProps) {
   const [open, setOpen] = useState(0);
   const pathname = usePathname();
   const slug = pathname.split("/").filter(Boolean).pop() ?? "";
@@ -52,42 +59,13 @@ export function ReviewPage({ data }: { data: ReviewPageData }) {
           <span className="text-subtle">{data.updated}</span>
         </div>
 
-        <h1 className="mt-8 max-w-4xl font-serif text-5xl leading-none md:text-7xl">
-          {data.title}{" "}
-          <span className="text-primary italic">{data.titleItalic}</span>
-        </h1>
-        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-body">{data.dek}</p>
-
-        <div className="mt-6 flex flex-wrap items-center gap-6">
-          <span className="inline-flex items-center gap-1 text-sm">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="size-3.5 fill-rating text-rating" />
-            ))}
-            <span className="ml-1 font-medium">{data.score}</span>
-            <span className="text-subtle">/ 5</span>
-          </span>
-          <span className="flex items-center gap-3 text-xs text-subtle">
-            <Avatar initials={data.author.initials} photo={data.author.photo} />
-            Written by {data.author.name}
-            <span className="block">{data.author.role}</span>
-          </span>
-          <span className="flex items-center gap-3 text-xs">
-            <Avatar variant="outline" initials={data.reviewer.initials} photo={data.reviewer.photo} />
-            {data.reviewer.label}
-            <span className="text-subtle">{data.reviewer.team}</span>
-          </span>
-            <button
-            type="button"
-            aria-pressed={saved}
-            onClick={() => toggleSaved(slug)}
-            className={`ml-auto inline-flex items-center gap-2 border px-3 py-2 text-[11px] tracking-widest uppercase ${
-              saved ? "border-ink bg-ink text-cream" : "border-line"
-            }`}
-          >
-            <Bookmark className={`size-3.5 ${saved ? "fill-current" : ""}`} />
-            {saved ? "Saved" : "Save"}
-          </button>
-        </div>
+        <ProductHero
+          data={data}
+          photos={productPhotos(data, image, imageAlt)}
+          category={data.crumbs[1]?.label}
+          saved={saved}
+          onSave={() => toggleSaved(slug)}
+        />
 
         <section className="mt-8 grid bg-ink text-cream lg:grid-cols-[10rem_1fr_14rem]">
           <div className="border-b border-dark-line px-6 py-8 lg:border-r lg:border-b-0">
