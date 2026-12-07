@@ -51,6 +51,14 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`${dmSans.variable} ${newsreader.variable}`}>
+      <head>
+        {/* Google AdSense. A plain tag, because AdSense rejects the extra attribute next/script adds */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2104756866290520"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="flex min-h-screen flex-col">
         <SiteFrame
           navLinks={site?.navLinks ?? []}
