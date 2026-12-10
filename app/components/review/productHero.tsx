@@ -67,8 +67,8 @@ export function ProductHero({ data, photos, category, saved, onSave }: Props) {
 
   return (
     <section className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">
-      {/* the pictures */}
-      <div className="min-w-0">
+      {/* the pictures: on desktop they stay in view while the details beside them scroll past */}
+      <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
         {photo ? (
           <div className="relative aspect-square overflow-hidden border border-line bg-panel">
             {/* eslint-disable-next-line @next/next/no-img-element -- pictures can come from any host */}
@@ -120,7 +120,7 @@ export function ProductHero({ data, photos, category, saved, onSave }: Props) {
           {data.title} <span className="text-primary italic">{data.titleItalic}</span>
         </h1>
 
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
           <span className="inline-flex items-center gap-1">
             {Array.from({ length: 5 }).map((_, i) => (
               <Star key={i} className="size-3.5 fill-rating text-rating" />
@@ -131,7 +131,7 @@ export function ProductHero({ data, photos, category, saved, onSave }: Props) {
         </div>
 
         {data.price && (
-          <div className="mt-6">
+          <div className="mt-5">
             <p className="text-[11px] tracking-widest text-subtle uppercase">Price from</p>
             <p className="mt-1 flex flex-wrap items-baseline gap-x-3">
               {data.originalPrice && (
@@ -146,12 +146,12 @@ export function ProductHero({ data, photos, category, saved, onSave }: Props) {
           </div>
         )}
 
-        {data.dek && <p className="mt-5 text-base leading-relaxed text-body">{data.dek}</p>}
+        {data.dek && <p className="mt-4 text-base leading-relaxed text-body">{data.dek}</p>}
 
         {highlights.length > 0 && (
-          <div className="mt-6 border border-line bg-panel p-5 md:p-6">
+          <div className="mt-5 border border-line bg-panel px-5 py-4">
             <h2 className="font-serif text-2xl">Quick highlights</h2>
-            <ul className="mt-4 space-y-3 text-sm text-body">
+            <ul className="mt-3 space-y-2 text-sm text-body">
               {highlights.map((item) => (
                 <li key={item} className="flex gap-3">
                   <span className="grid size-5 shrink-0 place-items-center rounded-full bg-sage">
@@ -165,7 +165,7 @@ export function ProductHero({ data, photos, category, saved, onSave }: Props) {
         )}
 
         {data.visitHref && (
-          <div className="mt-6">
+          <div className="mt-5">
             <a
               href={data.visitHref}
               rel="sponsored noopener"
@@ -181,7 +181,7 @@ export function ProductHero({ data, photos, category, saved, onSave }: Props) {
           </div>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-line pt-5">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-4">
           <span className="flex items-center gap-3 text-xs text-subtle">
             <Avatar initials={data.author.initials} photo={data.author.photo} />
             Written by {data.author.name}
