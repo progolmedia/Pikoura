@@ -16,11 +16,16 @@ interface Row {
 async function read(name: string, field: string, value: string | boolean): Promise<Row[]> {
   try {
     const snap = await getDocs(query(collection(db, name), where(field, "==", value)));
-    return snap.docs.map((d) => d.data() as Row);
+    // the address comes from the record's id, which is what the page itself looks up,
+    // so the sitemap never lists an address that leads to "page not found"
+    return snap.docs.map((d) => ({ ...(d.data() as Row), slug: d.id }));
   } catch {
     return [];
   }
 }
+
+// pages built in code rather than in the admin
+const TOOLS = ["/tools/weight-loss-percentage-calculator"];
 
 const date = (ms?: number) => (ms ? new Date(ms) : undefined);
 
@@ -40,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: SITE_URL, lastModified: newest(articles) },
+    ...TOOLS.map((path) => ({ url: `${SITE_URL}${path}` })),
     ...categories.map((c) => ({
       url: `${SITE_URL}/${c.slug}`,
       lastModified: newest(articles.filter((a) => a.categorySlug === c.slug)),

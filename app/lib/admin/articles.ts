@@ -119,6 +119,7 @@ export async function saveArticle(
     author: input.author?.trim() || undefined,
     ctaLabel: input.ctaLabel?.trim() || undefined,
     subjectSlug: input.subjectSlug || undefined,
+    calculator: input.calculator || undefined,
     readTime: input.readTime.trim() || (bodyHtml ? estimateReadTime(bodyHtml) : "5 min read"),
     bodyHtml,
     reviewPage,

@@ -3,17 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Minus, Plus } from "lucide-react";
+import ArticleCalculator from "../tools/articleCalculator";
 import type { ReviewPageData } from "../../lib/types";
 import { usePathname } from "next/navigation";
 import { toggleSaved, useIsSaved } from "../../lib/saved";
 import { SHOW_NUMBERS } from "../../lib/display";
 import { ProductHero, productPhotos } from "./productHero";
+import { sponsoredLinkProps, tidyLinks } from "../../lib/links";
 
 function ExtraSection({ section }: { section: { id: string; label: string; html: string } }) {
   return (
     <section id={section.id} className="mt-12 scroll-mt-24 border-t border-line pt-8">
       <h2 className="font-serif text-4xl">{section.label}</h2>
-      <div className="rich-text mt-4" dangerouslySetInnerHTML={{ __html: section.html }} />
+      <div className="rich-text mt-4" dangerouslySetInnerHTML={{
+          __html: tidyLinks(section.html, section.id === "sources" ? "reference" : "sponsored"),
+        }} />
     </section>
   );
 }
@@ -23,9 +27,11 @@ interface ReviewPageProps {
   /** The article's card image, used at the top when the review has no pictures of its own. */
   image?: string;
   imageAlt?: string;
+  /** A calculator the editor added to this article. */
+  calculator?: string;
 }
 
-export function ReviewPage({ data, image, imageAlt }: ReviewPageProps) {
+export function ReviewPage({ data, image, imageAlt, calculator }: ReviewPageProps) {
   const [open, setOpen] = useState(0);
   const pathname = usePathname();
   const slug = pathname.split("/").filter(Boolean).pop() ?? "";
@@ -92,6 +98,7 @@ export function ReviewPage({ data, image, imageAlt }: ReviewPageProps) {
             </p>
             <a
               href={data.visitHref}
+              {...sponsoredLinkProps(data.visitHref)}
               className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase"
             >
               Visit site <ArrowRight className="size-4" />
@@ -173,6 +180,8 @@ export function ReviewPage({ data, image, imageAlt }: ReviewPageProps) {
 
             {middle.map((s) => <ExtraSection key={s.id} section={s} />)}
 
+            <ArticleCalculator id={calculator} className="mt-12 border-t border-line pt-8" />
+
             <section id="faq" className="mt-12 scroll-mt-24 border-t border-line pt-8">
               <h2 className="font-serif text-4xl">Frequently asked questions</h2>
               <ul className="mt-6 divide-y divide-line border-t border-line">
@@ -211,6 +220,7 @@ export function ReviewPage({ data, image, imageAlt }: ReviewPageProps) {
             </dl>
             <a
               href={data.visitHref}
+              {...sponsoredLinkProps(data.visitHref)}
               className="mt-4 block bg-ink px-4 py-3 text-center text-[11px] font-semibold tracking-widest text-cream uppercase"
             >
               {data.visitLabel}

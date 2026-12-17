@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { saveHomepage } from "../../../lib/admin/homepage";
@@ -9,6 +9,7 @@ import { DEFAULT_HERO, DEFAULT_HOW_WE_REVIEW } from "../../../lib/homepageDefaul
 import type { ArticleDoc, CategoryDoc, HomepageConfig, HowWeReviewConfig } from "../../../lib/types";
 import FormSection from "../ui/formSection";
 import PageHeader from "../ui/pageHeader";
+import BrokenLinks, { useBrokenLinks } from "../ui/brokenLinks";
 import SaveBar from "../ui/saveBar";
 import { useToast } from "../ui/toast";
 import ArticleListEditor from "./articleListEditor";
@@ -28,6 +29,12 @@ export default function HomepageForm({ initial, articles, categories }: Props) {
   const [saved, setSaved] = useState(() => JSON.stringify(initial));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const { broken: brokenLinks, check: checkLinks } = useBrokenLinks();
+
+  // check the homepage's links as soon as it opens
+  useEffect(() => {
+    checkLinks(initial);
+  }, [initial, checkLinks]);
 
   const dirty = JSON.stringify(draft) !== saved;
   useUnsavedWarning(dirty);
@@ -66,6 +73,7 @@ export default function HomepageForm({ initial, articles, categories }: Props) {
       const next = await saveHomepage(draft);
       setDraft(next);
       setSaved(JSON.stringify(next));
+      checkLinks(next);
       toast("Saved. The homepage updates within a minute.");
     } catch {
       setError("Could not save. Check your connection and permissions, then try again.");
@@ -95,6 +103,7 @@ export default function HomepageForm({ initial, articles, categories }: Props) {
           {error}
         </p>
       )}
+      <BrokenLinks links={brokenLinks} />
 
       <FormSection title="Hero" description="The big opening section at the top of the homepage.">
         <HeroEditor value={hero} onChange={(next) => set({ hero: next })} />

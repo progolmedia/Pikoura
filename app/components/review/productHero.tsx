@@ -5,6 +5,7 @@ import { ArrowRight, Bookmark, Check, Search, Star, X } from "lucide-react";
 import type { ReviewPageData } from "../../lib/types";
 import { unwrapNextImageUrl } from "../../lib/imageUrl";
 import Avatar from "../ui/avatar";
+import { sponsoredLinkProps } from "../../lib/links";
 
 export interface ProductPhoto {
   src: string;
@@ -168,8 +169,7 @@ export function ProductHero({ data, photos, category, saved, onSave }: Props) {
           <div className="mt-5">
             <a
               href={data.visitHref}
-              rel="sponsored noopener"
-              target="_blank"
+              {...sponsoredLinkProps(data.visitHref)}
               className="inline-flex w-full items-center justify-center gap-2 bg-ink px-6 py-4 text-xs font-semibold tracking-widest text-cream uppercase transition-transform duration-150 active:scale-[0.98] sm:w-auto"
             >
               {data.visitLabel || (data.price ? "Check price" : `Visit ${data.title}`)}

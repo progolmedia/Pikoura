@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, Check, Star } from "lucide-react";
 import type { RoundupPageData, RoundupPick } from "../../lib/types";
+import { sponsoredLinkProps } from "../../lib/links";
 import Avatar from "../ui/avatar";
+import ArticleCalculator from "../tools/articleCalculator";
 
 function Stars({ score }: { score: string }) {
   return (
@@ -59,6 +61,7 @@ function PickCard({ pick }: { pick: RoundupPick }) {
         <p className="mt-1 font-serif text-2xl">{pick.price}</p>
         <a
           href={pick.visitHref}
+          {...sponsoredLinkProps(pick.visitHref)}
           className="mt-6 inline-flex items-center justify-center gap-2 bg-ink px-4 py-3 text-xs font-semibold tracking-wide text-cream uppercase"
         >
           Check price <ArrowRight className="size-4" />
@@ -73,7 +76,7 @@ function PickCard({ pick }: { pick: RoundupPick }) {
   );
 }
 
-export function RoundupPage({ data }: { data: RoundupPageData }) {
+export function RoundupPage({ data, calculator }: { data: RoundupPageData; calculator?: string }) {
   return (
     <article className="bg-paper">
       <div className="mx-auto max-w-6xl px-4 pt-8 md:px-6">
@@ -163,6 +166,7 @@ export function RoundupPage({ data }: { data: RoundupPageData }) {
                   <td className="px-4 py-5 text-right">
                     <a
                       href={pick.visitHref}
+                      {...sponsoredLinkProps(pick.visitHref)}
                       className="inline-flex bg-ink px-4 py-3 text-[11px] font-semibold tracking-widest text-cream uppercase"
                     >
                       Visit site
@@ -178,6 +182,7 @@ export function RoundupPage({ data }: { data: RoundupPageData }) {
           {data.picks.map((pick) => (
             <PickCard key={pick.name} pick={pick} />
           ))}
+          <ArticleCalculator id={calculator} className="border-t border-line pt-10" />
         </div>
       </div>
     </article>

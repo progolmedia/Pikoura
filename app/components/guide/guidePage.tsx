@@ -1,6 +1,8 @@
 import Image from "../ui/siteImage";
 import Link from "next/link";
 import type { ArticleDoc } from "../../lib/types";
+import { tidyLinks } from "../../lib/links";
+import ArticleCalculator from "../tools/articleCalculator";
 
 export function GuidePage({ article }: { article: ArticleDoc }) {
   return (
@@ -39,12 +41,14 @@ export function GuidePage({ article }: { article: ArticleDoc }) {
         )}
 
         {article.bodyHtml ? (
-          <div className="rich-text mt-10" dangerouslySetInnerHTML={{ __html: article.bodyHtml }} />
+          <div className="rich-text mt-10" dangerouslySetInnerHTML={{ __html: tidyLinks(article.bodyHtml) }} />
         ) : (
           <p className="mt-10 border-l-2 border-primary bg-panel px-4 py-3 text-sm text-body">
             This guide is being written. Check back soon.
           </p>
         )}
+
+        <ArticleCalculator id={article.calculator} className="mt-14 border-t border-line pt-10" />
       </div>
     </article>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ExternalLink } from "lucide-react";
@@ -10,6 +10,7 @@ import { useUnsavedWarning } from "../../../lib/admin/useUnsavedWarning";
 import { slugify } from "../../../lib/firestore/utils";
 import type { ContentStatus, PageDoc } from "../../../lib/types";
 import RichTextEditor from "../articles/richTextEditor";
+import BrokenLinks, { useBrokenLinks } from "../ui/brokenLinks";
 import Field, { inputClass } from "../ui/field";
 import PageHeader from "../ui/pageHeader";
 import Panel from "../ui/panel";
@@ -29,6 +30,12 @@ export default function PageForm({ initial }: { initial?: PageDoc }) {
   const [slugTouched, setSlugTouched] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const { broken: brokenLinks, check: checkLinks } = useBrokenLinks();
+
+  // check the links of a saved page as soon as it opens
+  useEffect(() => {
+    if (initial) checkLinks(initial);
+  }, [initial, checkLinks]);
 
   const dirty = JSON.stringify(draft) !== saved;
   useUnsavedWarning(dirty);
@@ -62,6 +69,7 @@ export default function PageForm({ initial }: { initial?: PageDoc }) {
       const next = await savePage({ ...draft, slug }, isNew);
       setDraft(next);
       setSaved(JSON.stringify(next));
+      checkLinks(next);
       toast(next.status === "published" ? "Saved. It will be live within a minute." : "Saved.");
       if (isNew) router.replace(`/admin/pages/${slug}`);
     } catch {
@@ -94,6 +102,7 @@ export default function PageForm({ initial }: { initial?: PageDoc }) {
           {error}
         </p>
       )}
+      <BrokenLinks links={brokenLinks} />
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0 space-y-6">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CALCULATORS } from "../../../lib/calculators";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ExternalLink } from "lucide-react";
@@ -24,6 +25,7 @@ import type {
   ReviewPageData,
   RoundupPageData,
 } from "../../../lib/types";
+import BrokenLinks, { useBrokenLinks } from "../ui/brokenLinks";
 import ConfirmDialog from "../ui/confirmDialog";
 import Field, { inputClass } from "../ui/field";
 import FormSection from "../ui/formSection";
@@ -66,6 +68,12 @@ export default function ArticleForm({ initial, kind = "guide" }: Props) {
   const [error, setError] = useState("");
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const { broken: brokenLinks, check: checkLinks } = useBrokenLinks();
+
+  // check the links of a saved article as soon as it opens
+  useEffect(() => {
+    if (initial) checkLinks(initial);
+  }, [initial, checkLinks]);
 
   useEffect(() => {
     listAllCategories().then(setCategories).catch(() => setError("Could not load categories."));
@@ -141,6 +149,7 @@ export default function ArticleForm({ initial, kind = "guide" }: Props) {
       );
       setDraft(next);
       setSaved(JSON.stringify(next));
+      checkLinks(next);
       toast(next.status === "published" ? "Saved. It will be live within a minute." : "Saved.");
       if (isNew) router.replace(`/admin/articles/${slug}`);
     } catch {
@@ -193,6 +202,7 @@ export default function ArticleForm({ initial, kind = "guide" }: Props) {
           {error}
         </p>
       )}
+      <BrokenLinks links={brokenLinks} />
 
       <fieldset disabled={locked} className="mt-8 grid gap-10 lg:grid-cols-[1fr_20rem]">
         {/* ---------- main column ---------- */}
@@ -293,6 +303,28 @@ export default function ArticleForm({ initial, kind = "guide" }: Props) {
                 {STATUS_OPTIONS.map((o) => (
                   <option key={o.value} value={o.value}>
                     {o.label}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          </Panel>
+
+          <Panel title="Calculator">
+            <Field
+              label="Calculator on this page"
+              htmlFor="calculator"
+              hint="Shows a working calculator near the end of the article."
+            >
+              <select
+                id="calculator"
+                value={draft.calculator ?? ""}
+                onChange={(e) => set({ calculator: e.target.value || undefined })}
+                className={inputClass}
+              >
+                <option value="">None</option>
+                {CALCULATORS.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.label}
                   </option>
                 ))}
               </select>

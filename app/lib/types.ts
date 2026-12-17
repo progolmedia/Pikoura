@@ -197,6 +197,8 @@ export interface ArticleDoc extends Article {
   bodyHtml?: string; // rich text for "guide" kind
   roundupPage?: RoundupPageData; // kind === "roundup"
   reviewPage?: ReviewPageData; // kind === "review"
+  /** A calculator shown on the page, see lib/calculators.ts. */
+  calculator?: string;
   createdAt: number;
   updatedAt: number;
   publishedAt?: number;
