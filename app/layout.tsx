@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { DM_Sans, Newsreader } from "next/font/google";
+import { Figtree, Literata } from "next/font/google";
 import SiteFrame from "./components/layout/siteFrame";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { getActiveOffers, getSiteSettings, listCategories } from "./lib/firestore";
 import { SITE_NAME, SITE_URL, shareImage } from "./lib/seo";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
-  axes: ["opsz"],
+  variable: "--font-figtree",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const literata = Literata({
   subsets: ["latin"],
-  variable: "--font-newsreader",
+  variable: "--font-literata",
+  axes: ["opsz"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -50,7 +50,7 @@ export default async function RootLayout({
   ]);
 
   return (
-    <html lang="en" className={`${dmSans.variable} ${newsreader.variable}`}>
+    <html lang="en" className={`${figtree.variable} ${literata.variable}`}>
       <head>
         {/* Google AdSense. A plain tag, because AdSense rejects the extra attribute next/script adds */}
         <script
