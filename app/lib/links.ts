@@ -29,7 +29,10 @@ export function outboundRel(kind: "sponsored" | "reference" = "sponsored"): stri
 
 /** Attributes for a buy or affiliate button: spread onto the <a>. */
 export function sponsoredLinkProps(href: string | undefined) {
-  return isOutbound(href) ? { rel: outboundRel("sponsored"), target: "_blank" as const } : {};
+  if (!isOutbound(href)) return {};
+  // a button that points at a source we only cite (e.g. the FDA) isn't a paid link
+  const kind = isReferenceLink(href ?? "") ? "reference" : "sponsored";
+  return { rel: outboundRel(kind), target: "_blank" as const };
 }
 
 const attr = (tag: string, name: string) =>

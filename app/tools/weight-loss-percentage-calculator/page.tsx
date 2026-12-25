@@ -11,6 +11,9 @@ const DESCRIPTION =
   "Work out what percentage of your body weight you have lost in lb, kg or stone. See your milestones, goal progress, weekly pace, goal date and BMI change.";
 const UPDATED = "2026-12-17";
 
+// re-render every minute so footer and menu edits made in the admin show here too
+export const revalidate = 60;
+
 export const metadata: Metadata = shareMetadata({
   title: `${TITLE}: Figure Out Your % of Weight Lost`,
   description: DESCRIPTION,
@@ -267,8 +270,8 @@ export default function Page() {
           <p>
             Averages hide a wide range: some people lose much more and some much less. If you are thinking about these
             medicines, read our guides to <Link href="/health/glp-1-weight-loss-programs">GLP-1 weight loss programs</Link>,{" "}
-            <Link href="/health/semaglutide-review">semaglutide</Link>, <Link href="/health/tirzepatide-review">tirzepatide</Link>{" "}
-            and the <Link href="/health/best-online-weight-loss-programs">best online weight loss programs</Link>.
+            <Link href="/health/semaglutide-review">semaglutide</Link> and{" "}
+            <Link href="/health/tirzepatide-review">tirzepatide</Link>.
           </p>
 
           <h2>Frequently asked questions</h2>

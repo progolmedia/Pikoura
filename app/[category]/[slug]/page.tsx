@@ -1,6 +1,7 @@
 import { cache } from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { RETIRED } from "../../lib/retired";
 import { GuidePage } from "../../components/guide/guidePage";
 import ListingPage from "../../components/listing/listingPage";
 import { ReviewPage } from "../../components/review/reviewPage";
@@ -66,7 +67,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { category, slug } = await params;
   const found = await load(category, slug);
-  if (!found) notFound();
+  if (!found) {
+    // an article taken offline sends readers to the closest live page
+    const to = RETIRED[`/${category}/${slug}`];
+    if (to) redirect(to);
+    notFound();
+  }
 
   if (found.type === "subject") {
     const { cat, subject, articles } = found;
