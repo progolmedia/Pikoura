@@ -40,8 +40,48 @@ const dropAttr = (tag: string, name: string) =>
   tag.replace(new RegExp(`\\s${name}\\s*=\\s*("[^"]*"|'[^']*')`, "gi"), "");
 
 /**
+ * Sites we only ever cite, never earn from: government, universities, journals, medical
+ * references, encyclopedias and news. A link to one of these is a source, not a paid link,
+ * so it shouldn't be marked "sponsored" even inside an article full of affiliate links.
+ */
+const REFERENCE_SUFFIXES = [".gov", ".edu", ".int", ".mil", ".gc.ca", ".gov.uk", ".nhs.uk", ".ac.uk", ".gov.au"];
+const REFERENCE_HOSTS = [
+  // research and journals
+  "nih.gov", "pubmed.ncbi.nlm.nih.gov", "pmc.ncbi.nlm.nih.gov", "nejm.org", "jamanetwork.com", "thelancet.com",
+  "bmj.com", "nature.com", "sciencedirect.com", "springer.com", "link.springer.com", "wiley.com",
+  "onlinelibrary.wiley.com", "dovepress.com", "cochranelibrary.com", "frontiersin.org", "mdpi.com", "plos.org",
+  "journals.plos.org", "academic.oup.com", "tandfonline.com", "informahealthcare.com", "ccjm.org", "healio.com",
+  "the-hospitalist.org", "community.the-hospitalist.org", "doi.org",
+  // medical bodies and references
+  "who.int", "aad.org", "acc.org", "racgp.org.au", "ada.org", "heart.org", "diabetes.org", "endocrine.org",
+  "mayoclinic.org", "clevelandclinic.org", "my.clevelandclinic.org", "hopkinsmedicine.org", "drugs.com",
+  "medlineplus.gov", "webmd.com", "healthline.com", "medicalnewstoday.com", "verywellhealth.com", "aarp.org",
+  "canada.ca", "nhs.uk",
+  // encyclopedias, standards, manufacturer help pages
+  "wikipedia.org", "en.wikipedia.org", "kb.netgear.com", "consumerreports.org",
+  // news and press
+  "reuters.com", "apnews.com", "nytimes.com", "washingtonpost.com", "wsj.com", "bbc.com", "bbc.co.uk",
+  "cnn.com", "cnbc.com", "fortune.com", "forbes.com", "news.yahoo.com", "ksl.com", "wtsp.com",
+  "businesswire.com", "globenewswire.com", "newswire.com", "prnewswire.com", "statnews.com", "fiercehealthcare.com",
+];
+
+/** True when the link points at a source we cite rather than a seller. */
+export function isReferenceLink(href: string): boolean {
+  try {
+    const v = href.trim();
+    const host = new URL(v.startsWith("//") ? `https:${v}` : v).hostname.toLowerCase().replace(/^www\./, "");
+    if (REFERENCE_SUFFIXES.some((s) => host.endsWith(s))) return true;
+    return REFERENCE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Rewrites every link in some article HTML so outbound links carry the right rel and open
  * in a new tab, and links to our own pages open in the same tab.
+ * With "sponsored", links to sources we only cite (studies, regulators, news) still get the
+ * plain reference rel; every other outbound link is treated as one we may earn from.
  * Runs when a page is shown, so older articles comply without being saved again.
  */
 export function tidyLinks(html: string, kind: "sponsored" | "reference" = "sponsored"): string {
@@ -52,7 +92,8 @@ export function tidyLinks(html: string, kind: "sponsored" | "reference" = "spons
     if (!href) return tag;
     let out = dropAttr(dropAttr(tag, "rel"), "target");
     if (isOutbound(href)) {
-      out = out.replace(/>$/, ` rel="${outboundRel(kind)}" target="_blank">`);
+      const rel = kind === "sponsored" && isReferenceLink(href) ? "reference" : kind;
+      out = out.replace(/>$/, ` rel="${outboundRel(rel)}" target="_blank">`);
     }
     return out;
   });

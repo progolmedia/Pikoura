@@ -7,7 +7,7 @@ import MagazineSection from "./components/sections/magazineSection";
 import HowWeReview from "./components/sections/howWeReview";
 import Newsletter from "./components/sections/newsLetter";
 import type { Metadata } from "next";
-import { getHomepage, getSiteSettings, listCategories } from "./lib/firestore";
+import { categoriesWithArticles, getHomepage, getSiteSettings, listCategories } from "./lib/firestore";
 import { SITE_NAME, SITE_URL, shareMetadata } from "./lib/seo";
 
 export const revalidate = 60;
@@ -48,11 +48,14 @@ const brandJsonLd = {
 };
 
 export default async function HomePage() {
-  const [home, categories, site] = await Promise.all([
+  const [home, allCategories, site, filled] = await Promise.all([
     getHomepage(),
     listCategories(),
     getSiteSettings(),
+    categoriesWithArticles(),
   ]);
+  // a category with nothing published yet isn't shown until it has articles
+  const categories = filled ? allCategories.filter((c) => filled.has(c.slug)) : allCategories;
 
   return (
     <>

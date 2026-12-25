@@ -1,3 +1,4 @@
+import { DEFAULT_PAGES } from "./lib/defaultPages";
 import type { MetadataRoute } from "next";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "./lib/firebase";
@@ -46,7 +47,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: SITE_URL, lastModified: newest(articles) },
     ...TOOLS.map((path) => ({ url: `${SITE_URL}${path}` })),
-    ...categories.map((c) => ({
+    // empty categories are left out until they have a published article
+    ...categories.filter((c) => articles.some((a) => a.categorySlug === c.slug)).map((c) => ({
       url: `${SITE_URL}/${c.slug}`,
       lastModified: newest(articles.filter((a) => a.categorySlug === c.slug)),
     })),
@@ -61,5 +63,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${SITE_URL}/${p.slug}`,
         lastModified: date(p.updatedAt),
       })),
+    // built-in pages not yet written in the admin
+    ...Object.values(DEFAULT_PAGES)
+      .filter((d) => !categorySlugs.has(d.slug) && !pages.some((p) => p.slug === d.slug))
+      .map((d) => ({ url: `${SITE_URL}/${d.slug}`, lastModified: date(d.updatedAt) })),
   ];
 }

@@ -5,15 +5,19 @@ import { CategoryPage } from "../components/category/categoryPage";
 import { StaticPage } from "../components/page/staticPage";
 import { getCategory, getPublishedPage, listPublishedByCategory, toCard } from "../lib/firestore";
 import { shareMetadata, textExcerpt } from "../lib/seo";
+import { DEFAULT_PAGES } from "../lib/defaultPages";
 
 export const revalidate = 60;
 
 type Props = { params: Promise<{ category: string }> };
 
+const articlesIn = cache((slug: string) => listPublishedByCategory(slug));
+
 const load = cache(async (slug: string) => {
   const cat = await getCategory(slug);
   if (cat && cat.visible) return { type: "category" as const, cat };
-  const page = await getPublishedPage(slug);
+  // a page written in the admin wins; otherwise a built-in page such as /terms
+  const page = (await getPublishedPage(slug)) ?? DEFAULT_PAGES[slug] ?? null;
   return page ? { type: "page" as const, page } : null;
 });
 
@@ -24,12 +28,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (found.type === "category") {
     const { cat } = found;
-    return shareMetadata({
+    const meta = shareMetadata({
       title: cat.title,
       description: cat.page.lede,
       path: `/${cat.slug}`,
       image: cat.image || cat.page.feature?.image,
     });
+    // a category with no published articles yet is kept out of search results
+    const articles = await articlesIn(category);
+    return articles.length === 0 ? { ...meta, robots: { index: false, follow: true } } : meta;
   }
 
   const { page } = found;
@@ -48,7 +55,7 @@ export default async function Page({ params }: Props) {
 
   if (found.type === "page") return <StaticPage page={found.page} />;
 
-  const articles = await listPublishedByCategory(category);
+  const articles = await articlesIn(category);
   const counts: Record<string, number> = {};
   for (const a of articles) {
     if (a.subjectSlug) counts[a.subjectSlug] = (counts[a.subjectSlug] ?? 0) + 1;

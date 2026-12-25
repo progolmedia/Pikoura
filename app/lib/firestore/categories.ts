@@ -20,3 +20,18 @@ export async function getCategory(slug: string): Promise<CategoryDoc | null> {
     return null;
   }
 }
+/**
+ * Slugs of the categories that have at least one published article, or null if the read
+ * fails (callers then hide nothing). An empty category page is "little to no content" to
+ * AdSense, so menus and the homepage leave those out until something is published.
+ */
+export async function categoriesWithArticles(): Promise<Set<string> | null> {
+  try {
+    const snap = await getDocs(
+      query(collection(db, COL.articles), where("status", "==", "published")),
+    );
+    return new Set(snap.docs.map((d) => (d.data() as { categorySlug?: string }).categorySlug ?? ""));
+  } catch {
+    return null;
+  }
+}
