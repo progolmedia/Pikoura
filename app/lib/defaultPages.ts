@@ -6,7 +6,7 @@ import type { PageDoc } from "./types";
  */
 
 const TERMS_HTML = `
-<p>These Terms of Use apply to pikoura.com (the “Site”), operated by Hamplify LLC (“Pikoura,” “we,” “us” or “our”). By using the Site you agree to these terms. If you don’t agree, please don’t use the Site.</p>
+<p>These Terms of Use apply to pikoura.com (the “Site”), operated by Hamfilfy LLC (“Pikoura,” “we,” “us” or “our”). By using the Site you agree to these terms. If you don’t agree, please don’t use the Site.</p>
 
 <h2>1. What the Site is</h2>
 <p>Pikoura publishes independent reviews, comparisons, guides and free tools about products and services. Everything on the Site is general information for adults in the United States and Canada. It is not a store: we don’t sell, prescribe or ship any product.</p>
@@ -42,7 +42,7 @@ const TERMS_HTML = `
 <p>The Site is provided “as is” and “as available.” To the fullest extent allowed by law, we disclaim all warranties, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement.</p>
 
 <h2>10. Limitation of liability</h2>
-<p>To the fullest extent allowed by law, Pikoura and Hamplify LLC are not liable for any indirect, incidental, special or consequential damages, or for any loss arising from your use of the Site, information on it, or products and services from third parties linked from it.</p>
+<p>To the fullest extent allowed by law, Pikoura and Hamfilfy LLC are not liable for any indirect, incidental, special or consequential damages, or for any loss arising from your use of the Site, information on it, or products and services from third parties linked from it.</p>
 
 <h2>11. Changes</h2>
 <p>We may update these terms from time to time. The date at the top of this page shows when they last changed. Continuing to use the Site after a change means you accept the updated terms.</p>
@@ -51,7 +51,7 @@ const TERMS_HTML = `
 <p>These terms are governed by the laws of the State of Texas, United States, without regard to its conflict-of-law rules.</p>
 
 <h2>13. Contact</h2>
-<p>Questions about these terms: <a href="mailto:hamplifymarketing@gmail.com">hamplifymarketing@gmail.com</a><br>Hamplify LLC<br>5900 Balcones Drive #17766, Austin, TX 78731, United States</p>
+<p>Questions about these terms: <a href="mailto:hamplifymarketing@gmail.com">hamplifymarketing@gmail.com</a><br>Hamfilfy LLC<br>5900 Balcones Drive #17766, Austin, TX 78731, United States</p>
 `.trim();
 
 const DEC_25_2026 = Date.UTC(2026, 11, 25);
