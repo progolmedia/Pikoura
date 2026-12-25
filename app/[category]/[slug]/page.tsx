@@ -32,6 +32,8 @@ const load = cache(async (category: string, slug: string) => {
   if (!cat || !subject) return null;
 
   const articles = (await listPublishedByCategory(category)).filter((a) => a.subjectSlug === slug);
+  // a retired article's address that's also an empty subject goes to the redirect instead
+  if (articles.length === 0 && `/${category}/${slug}` in RETIRED) return null;
   return { type: "subject" as const, cat, subject, articles };
 });
 

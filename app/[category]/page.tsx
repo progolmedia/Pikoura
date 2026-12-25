@@ -6,6 +6,8 @@ import { StaticPage } from "../components/page/staticPage";
 import { getCategory, getPublishedPage, listPublishedByCategory, toCard } from "../lib/firestore";
 import { shareMetadata, textExcerpt } from "../lib/seo";
 import { DEFAULT_PAGES } from "../lib/defaultPages";
+import { RETIRED } from "../lib/retired";
+import type { CategoryPageData } from "../lib/types";
 
 export const revalidate = 60;
 
@@ -62,6 +64,33 @@ export default async function Page({ params }: Props) {
   }
 
   return (
-    <CategoryPage data={found.cat.page} latest={articles.slice(0, 6).map(toCard)} counts={counts} />
+    <CategoryPage
+      data={withoutOfflineLinks(found.cat.page, category, articles.map((a) => a.slug))}
+      latest={articles.slice(0, 6).map(toCard)}
+      counts={counts}
+    />
   );
+}
+/**
+ * The hand-picked parts of a category page (top picks, the featured story, subject cards)
+ * without links to articles that are no longer published, so a drafted article never
+ * leaves a dead or redirecting link behind. If the featured story is offline, the first
+ * remaining pick takes its place.
+ */
+function withoutOfflineLinks(page: CategoryPageData, category: string, published: string[]): CategoryPageData {
+  const live = new Set(published.map((slug) => `/${category}/${slug}`));
+  const subjects = page.subjects.filter((s) => !(s.href in RETIRED));
+  const subjectHrefs = new Set(subjects.map((s) => s.href));
+  const ok = (href: string) =>
+    !href.startsWith(`/${category}/`) || live.has(href) || subjectHrefs.has(href);
+
+  const picks = page.picks.filter((p) => ok(p.href));
+  let feature = page.feature;
+  if (feature.title.trim() && !ok(feature.href)) {
+    const next = picks.shift();
+    feature = next
+      ? { kicker: next.kicker, title: next.title, dek: "", score: "", image: "", href: next.href }
+      : { ...feature, title: "" };
+  }
+  return { ...page, subjects, picks, feature };
 }
