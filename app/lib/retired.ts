@@ -22,4 +22,7 @@ export const RETIRED: Record<string, string> = {
   "/health/best-online-hair-loss-treatments": "/health/hair-loss-treatments",
   "/health/best-hair-growth-treatments-online-2027": "/health/hair-loss-treatments",
   "/supplement/bubs-naturals": "/supplement/bubs-naturals-collagen-review",
+  // online testosterone (TRT) clinics, sent to the informational hormone guide
+  "/health/gala-trt-review": "/health/mens-hormone-care",
+  "/health/maximus-testosterone-review": "/health/mens-hormone-care",
 };
