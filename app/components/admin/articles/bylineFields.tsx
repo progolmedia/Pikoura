@@ -113,7 +113,7 @@ export default function BylineFields({ author, reviewer, onAuthor, onReviewer }:
           label="Review line"
           value={reviewer.label}
           onChange={(label) => onReviewer({ ...reviewer, label })}
-          placeholder="Medically reviewed by"
+          placeholder="Evidence checked by"
         />
         <TextField
           label="Reviewed by"
@@ -121,7 +121,7 @@ export default function BylineFields({ author, reviewer, onAuthor, onReviewer }:
           onChange={(team) =>
             onReviewer({ initials: reviewer.initials, label: reviewer.label, team })
           }
-          placeholder="Clinical review team"
+          placeholder="Pikoura research desk"
         />
       </div>
     </div>

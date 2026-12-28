@@ -27,7 +27,7 @@ export const DEFAULT_HERO: HeroConfig = {
   headlineItalic: "Better decisions.",
   body: "Independent reviews, comparisons and research to help you choose the products and services worth your time and money.",
   searchPlaceholder: "Search products, brands or categories...",
-  trustPoints: ["Independently researched", "Expert reviewed", "Always transparent"],
+  trustPoints: ["Independently researched", "Evidence checked", "Always transparent"],
   slides: [{ src: "/images/hero.jpg", alt: "A woman reading in a sunlit, modern home" }],
   imageNote: "Evidence-led. Reader-first. Since 2026.",
   promiseLabel: "Our promise",

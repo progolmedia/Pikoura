@@ -6,6 +6,7 @@ import type { ReviewPageData } from "../../lib/types";
 import { unwrapNextImageUrl } from "../../lib/imageUrl";
 import Avatar from "../ui/avatar";
 import { sponsoredLinkProps } from "../../lib/links";
+import { honestReviewer } from "../../lib/reviewer";
 
 export interface ProductPhoto {
   src: string;
@@ -54,6 +55,7 @@ interface Props {
 
 export function ProductHero({ data, photos, category, saved, onSave }: Props) {
   const [current, setCurrent] = useState(0);
+  const reviewer = honestReviewer(data.reviewer);
   const [zoomed, setZoomed] = useState(false);
   const photo = photos[current];
   const highlights = (data.highlights?.length ? data.highlights : data.verdictPoints).filter(Boolean);
@@ -188,9 +190,9 @@ export function ProductHero({ data, photos, category, saved, onSave }: Props) {
             <span className="block">{data.author.role}</span>
           </span>
           <span className="flex items-center gap-3 text-xs">
-            <Avatar variant="outline" initials={data.reviewer.initials} photo={data.reviewer.photo} />
-            {data.reviewer.label}
-            <span className="text-subtle">{data.reviewer.team}</span>
+            <Avatar variant="outline" initials={reviewer.initials} photo={reviewer.photo} />
+            {reviewer.label}
+            <span className="text-subtle">{reviewer.team}</span>
           </span>
           <button
             type="button"

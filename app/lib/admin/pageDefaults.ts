@@ -12,7 +12,7 @@ export function blankReviewPage(): ReviewPageData {
     dek: "",
     score: "4.5",
     author: { initials: "", name: "", role: "Editor" },
-    reviewer: { initials: "ER", label: "Expert reviewed", team: "Clinical review team" },
+    reviewer: { initials: "EC", label: "Evidence checked by", team: "Pikoura research desk" },
     verdictTitle: "",
     verdict: "",
     verdictPoints: [""],
@@ -66,7 +66,7 @@ export function blankRoundupPage(): RoundupPageData {
     titleItalic: "for 2026",
     dek: "",
     author: { initials: "", name: "", role: "Editor" },
-    reviewer: { initials: "ER", label: "Expert reviewed", team: "Clinical review team" },
+    reviewer: { initials: "EC", label: "Evidence checked by", team: "Pikoura research desk" },
     evaluated: "",
     picks: [blankPick()],
   };

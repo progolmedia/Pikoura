@@ -62,6 +62,12 @@ const REFERENCE_HOSTS = [
   "canada.ca", "nhs.uk",
   // encyclopedias, standards, manufacturer help pages
   "wikipedia.org", "en.wikipedia.org", "kb.netgear.com", "consumerreports.org",
+  "tp-link.com", "netgear.com",
+  // official drug-maker sites, cited for facts and prices, never paid
+  "wegovy.com", "lilly.com", "novonordisk.com", "novonordisk-us.com",
+  // other review and trade sites we cite as sources
+  "garagegymreviews.com", "barbend.com", "mealfan.com", "bestguide.com", "santelog.com",
+  "supplysidesj.com", "briefglance.com",
   // news and press
   "reuters.com", "apnews.com", "nytimes.com", "washingtonpost.com", "wsj.com", "bbc.com", "bbc.co.uk",
   "cnn.com", "cnbc.com", "fortune.com", "forbes.com", "news.yahoo.com", "ksl.com", "wtsp.com",

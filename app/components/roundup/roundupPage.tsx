@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Star } from "lucide-react";
 import type { RoundupPageData, RoundupPick } from "../../lib/types";
 import { sponsoredLinkProps } from "../../lib/links";
+import { honestReviewer } from "../../lib/reviewer";
 import Avatar from "../ui/avatar";
 import ArticleCalculator from "../tools/articleCalculator";
 
@@ -77,6 +78,7 @@ function PickCard({ pick }: { pick: RoundupPick }) {
 }
 
 export function RoundupPage({ data, calculator }: { data: RoundupPageData; calculator?: string }) {
+  const reviewer = honestReviewer(data.reviewer);
   return (
     <article className="bg-paper">
       <div className="mx-auto max-w-6xl px-4 pt-8 md:px-6">
@@ -116,10 +118,10 @@ export function RoundupPage({ data, calculator }: { data: RoundupPageData; calcu
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <Avatar variant="outline" className="size-10 text-xs" initials={data.reviewer.initials} photo={data.reviewer.photo} />
+            <Avatar variant="outline" className="size-10 text-xs" initials={reviewer.initials} photo={reviewer.photo} />
             <span>
-              <span className="block text-xs">{data.reviewer.label}</span>
-              <span className="block text-xs text-subtle">{data.reviewer.team}</span>
+              <span className="block text-xs">{reviewer.label}</span>
+              <span className="block text-xs text-subtle">{reviewer.team}</span>
             </span>
           </div>
           <p className="inline-flex items-center gap-2 text-xs tracking-wide uppercase">

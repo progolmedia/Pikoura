@@ -5,8 +5,8 @@ import { db } from "./lib/firebase";
 
 const SITE_URL = "https://www.pikoura.com";
 
-// rebuilt at most once an hour
-export const revalidate = 3600;
+// built fresh on every request, so drafted or deleted articles drop out straight away
+export const dynamic = "force-dynamic";
 
 interface Row {
   slug: string;
