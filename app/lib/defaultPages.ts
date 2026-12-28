@@ -51,7 +51,7 @@ const TERMS_HTML = `
 <p>These terms are governed by the laws of the State of Texas, United States, without regard to its conflict-of-law rules.</p>
 
 <h2>13. Contact</h2>
-<p>Questions about these terms: <a href="mailto:hamplifymarketing@gmail.com">hamplifymarketing@gmail.com</a><br>Hamfilfy LLC<br>5900 Balcones Drive #17766, Austin, TX 78731, United States</p>
+<p>Questions about these terms: <a href="mailto:admin@pikoura.com">admin@pikoura.com</a><br>Hamfilfy LLC<br>5900 Balcones Drive #17766, Austin, TX 78731, United States</p>
 `.trim();
 
 const DEC_25_2026 = Date.UTC(2026, 11, 25);
