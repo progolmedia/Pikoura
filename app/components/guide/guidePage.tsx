@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ArticleDoc } from "../../lib/types";
 import { tidyLinks } from "../../lib/links";
 import ArticleCalculator from "../tools/articleCalculator";
+import Avatar from "../ui/avatar";
 
 export function GuidePage({ article }: { article: ArticleDoc }) {
   return (
@@ -22,10 +23,21 @@ export function GuidePage({ article }: { article: ArticleDoc }) {
         {article.excerpt && (
           <p className="mt-5 text-base leading-relaxed text-body">{article.excerpt}</p>
         )}
-        <p className="mt-5 text-xs text-subtle">
-          {article.readTime}
-          {article.updated ? ` · ${article.updated}` : ""}
-        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-xs text-subtle">
+          <span className="flex items-center gap-3">
+            <Avatar initials="PE" />
+            <span>
+              Written by{" "}
+              <Link href="/about" className="text-ink underline-offset-2 hover:underline">
+                Pikoura Editorial Team
+              </Link>
+            </span>
+          </span>
+          <span>
+            {article.readTime}
+            {article.updated ? ` · ${article.updated}` : ""}
+          </span>
+        </div>
 
         {article.image && (
           <div className="relative mt-8 aspect-video overflow-hidden bg-panel">
